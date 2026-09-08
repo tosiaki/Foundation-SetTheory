@@ -820,6 +820,74 @@ lemma replacement_graph_exists_on_of_definableFunction [V ⊧ₘ* 𝗭𝗙]
   intro x hx y
   simpa [R, Function.Graph] using hgraph x hx y
 
+lemma replacement_graph_exists_on_of_definableRelation [V ⊧ₘ* 𝗭𝗙]
+    (X : V) (R : V → V → Prop) (hR : ℒₛₑₜ-relation[V] R)
+    (hfun : ∀ x : V, x ∈ X → ∃! y : V, R x y) :
+    ∃ f : V, IsFunction f ∧ domain f = X ∧
+      ∀ x ∈ X, ∀ y, ⟨x, y⟩ₖ ∈ f ↔ R x y := by
+  let S : V → V → Prop := fun x p ↦ ∃ y : V, R x y ∧ p = ⟨x, y⟩ₖ
+  have hS : ℒₛₑₜ-relation[V] S := by
+    letI : ℒₛₑₜ-relation[V] R := hR
+    change ℒₛₑₜ-relation[V] (fun x p ↦ ∃ y : V, R x y ∧ p = ⟨x, y⟩ₖ)
+    definability
+  have hfunS : ∀ x : V, x ∈ X → ∃! p : V, S x p := by
+    intro x hx
+    rcases hfun x hx with ⟨y, hy, hyu⟩
+    refine ⟨⟨x, y⟩ₖ, ⟨y, hy, rfl⟩, ?_⟩
+    intro p hp
+    rcases hp with ⟨y', hy', hp⟩
+    have : y' = y := hyu _ hy'
+    rcases this
+    simp [hp]
+  rcases replacement_exists_on (X := X) S hS hfunS with ⟨f, hf⟩
+  have hmem : ∀ p : V, p ∈ f ↔ ∃ x ∈ X, ∃ y, R x y ∧ p = ⟨x, y⟩ₖ := by
+    intro p
+    constructor
+    · intro hp
+      rcases (hf p).1 hp with ⟨x, hxX, hpS⟩
+      rcases hpS with ⟨y, hy, rfl⟩
+      exact ⟨x, hxX, y, hy, rfl⟩
+    · rintro ⟨x, hxX, y, hy, rfl⟩
+      exact (hf _).2 ⟨x, hxX, ⟨y, hy, rfl⟩⟩
+  have hgraph : ∀ x ∈ X, ∀ y, ⟨x, y⟩ₖ ∈ f ↔ R x y := by
+    intro x hxX y
+    constructor
+    · intro hxy
+      rcases (hmem _).1 hxy with ⟨x', hx'X, y', hy', hxy'⟩
+      rcases kpair_inj hxy' with ⟨rfl, rfl⟩
+      exact hy'
+    · intro hxy
+      exact (hmem _).2 ⟨x, hxX, y, hxy, rfl⟩
+  have hdomain : domain f = X := by
+    apply subset_antisymm
+    · intro x hx
+      rcases mem_domain_iff.mp hx with ⟨y, hxy⟩
+      rcases (hmem _).1 hxy with ⟨x', hx'X, y', -, hxy'⟩
+      rcases kpair_inj hxy' with ⟨rfl, -⟩
+      exact hx'X
+    · intro x hxX
+      rcases hfun x hxX with ⟨y, hy, -⟩
+      exact mem_domain_iff.mpr ⟨y, (hgraph x hxX y).2 hy⟩
+  have hfunc_mem : f ∈ range f ^ domain f := by
+    apply mem_function.intro
+    · intro p hp
+      rcases (hmem _).1 hp with ⟨x, hxX, y, hy, rfl⟩
+      have hxyf : ⟨x, y⟩ₖ ∈ f := (hgraph x hxX y).2 hy
+      have hxd : x ∈ domain f := mem_domain_of_kpair_mem hxyf
+      have hyr : y ∈ range f := mem_range_of_kpair_mem hxyf
+      simpa [mem_prod_iff] using ⟨hxd, hyr⟩
+    · intro x hx
+      rcases mem_domain_iff.mp hx with ⟨y₀, hxy₀⟩
+      refine ExistsUnique.intro y₀ hxy₀ ?_
+      intro y₁ hxy₁
+      have hxX : x ∈ X := by simpa [hdomain] using hx
+      have hR₀ : R x y₀ := (hgraph x hxX y₀).1 hxy₀
+      have hR₁ : R x y₁ := (hgraph x hxX y₁).1 hxy₁
+      exact (hfun x hxX).unique hR₁ hR₀
+  refine ⟨f, IsFunction.of_mem hfunc_mem, hdomain, ?_⟩
+  intro x hx y
+  exact hgraph x hx y
+
 /-! ### Orders and initial-segment isomorphisms -/
 
 /-- A strict total order relation on `X`. -/
@@ -922,17 +990,12 @@ lemma orderedUnionRel_subset_prod (R X S Y : V) :
 /-- Carrier of the disjoint sum `X ⊕ Y`, encoded by tags `0` and `1`. -/
 noncomputable def orderSumCarrier (X Y : V) : V := (X ×ˢ {0}) ∪ (Y ×ˢ {1})
 
-def orderSumCarrier.dfn : Semisentence ℒₛₑₜ 3 :=
-  f“C X Y.
-    ∃ z o, !isEmpty z ∧ !succ.dfn o z ∧
-      C = !union.dfn (!prod.dfn X (!singleton.dfn z)) (!prod.dfn Y (!singleton.dfn o))”
-
-instance orderSumCarrier.defined : ℒₛₑₜ-function₂[V] orderSumCarrier via orderSumCarrier.dfn :=
-  ⟨fun v ↦ by
-    simp [orderSumCarrier.dfn, orderSumCarrier, isEmpty_iff_eq_empty, succ, zero_def, one_def]⟩
-
-instance orderSumCarrier.definable : ℒₛₑₜ-function₂[V] orderSumCarrier :=
-  orderSumCarrier.defined.to_definable
+instance orderSumCarrier.definable : ℒₛₑₜ-function₂[V] orderSumCarrier := by
+  letI : ℒₛₑₜ-function₂[V] prod := prod.definable
+  letI : ℒₛₑₜ-function₂[V] Union.union := union.definable
+  letI : ℒₛₑₜ-function₁[V] Singleton.singleton := singleton.definable
+  change ℒₛₑₜ-function₂[V] (fun X Y ↦ (X ×ˢ ({0} : V)) ∪ (Y ×ˢ ({1} : V)))
+  definability
 
 @[simp] lemma mem_orderSumCarrier_iff {X Y x i : V} :
     ⟨x, i⟩ₖ ∈ orderSumCarrier X Y ↔ (x ∈ X ∧ i = 0) ∨ (x ∈ Y ∧ i = 1) := by
@@ -976,7 +1039,7 @@ def taggedRel.dfn : Semisentence ℒₛₑₜ 4 := f“T R X i.
 instance taggedRel.defined : ℒₛₑₜ-function₃[V] taggedRel via taggedRel.dfn :=
   ⟨fun v ↦ by
     simp [taggedRel.dfn]
-    simp [taggedRel, tagProj, mem_ext_iff]⟩
+    simp [taggedRel, mem_ext_iff]⟩
 
 instance taggedRel.definable : ℒₛₑₜ-function₃[V] taggedRel :=
   taggedRel.defined.to_definable
@@ -1021,18 +1084,21 @@ noncomputable def orderSumRel (R X S Y : V) : V :=
     (taggedRel R X 0) (X ×ˢ {0})
     (taggedRel S Y 1) (Y ×ˢ {1})
 
-def orderSumRel.dfn : Semisentence ℒₛₑₜ 5 := f“T R X S Y.
-  ∃ z o, !isEmpty z ∧ !succ.dfn o z ∧
-    T = !orderedUnionRel.dfn
-      (!taggedRel.dfn R X z) (!prod.dfn X (!singleton.dfn z))
-      (!taggedRel.dfn S Y o) (!prod.dfn Y (!singleton.dfn o))”
-
-instance orderSumRel.defined : ℒₛₑₜ-function₄[V] orderSumRel via orderSumRel.dfn :=
-  ⟨fun v ↦ by
-    simp [orderSumRel.dfn, orderSumRel, zero_def, one_def, succ]⟩
-
 instance orderSumRel.definable : ℒₛₑₜ-function₄[V] orderSumRel :=
-  orderSumRel.defined.to_definable
+  by
+    letI : ℒₛₑₜ-function₃[V] taggedRel := taggedRel.definable
+    letI : ℒₛₑₜ-function₂[V] prod := prod.definable
+    letI : ℒₛₑₜ-function₁[V] Singleton.singleton := singleton.definable
+    letI : ℒₛₑₜ-function₄[V] orderedUnionRel := orderedUnionRel.definable
+    change ℒₛₑₜ-function₄[V] (fun R X S Y ↦
+      orderedUnionRel
+        (taggedRel R X 0) (X ×ˢ ({0} : V))
+        (taggedRel S Y 1) (Y ×ˢ ({1} : V)))
+    apply LO.FirstOrder.Language.DefinableFunction₄.comp
+    · definability
+    · definability
+    · definability
+    · definability
 
 /--
 Projection graph from tagged carrier to plain carrier:
@@ -1262,7 +1328,7 @@ def orderProdRel.dfn : Semisentence ℒₛₑₜ 5 := f“T R X S Y.
 instance orderProdRel.defined : ℒₛₑₜ-function₄[V] orderProdRel via orderProdRel.dfn :=
   ⟨fun v ↦ by
     simp [orderProdRel.dfn]
-    simp [orderProdRel, mem_ext_iff, mem_sep_iff]⟩
+    simp [orderProdRel, mem_ext_iff]⟩
 
 instance orderProdRel.definable : ℒₛₑₜ-function₄[V] orderProdRel :=
   orderProdRel.defined.to_definable

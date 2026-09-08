@@ -197,20 +197,29 @@ instance existsTransfiniteRecursionFunctionOfFunction_definable
 Choose a recursion-function graph at input `β` if one exists.
 Otherwise, return an arbitrary value.
 -/
-noncomputable def recursionFunctionOrDefault
-    (F : V → V) (β : V) : V := by
-  classical
+lemma recursionFunctionOrDefault_exists
+    (F : V → V) (β : V) :
+    ∃ y : V,
+      (IsOrdinal β ∧ ExistsTransfiniteRecursionFunctionOfFunction F β ∧
+        IsRecursionFunctionGraph F β y) ∨
+      (¬(IsOrdinal β ∧ ExistsTransfiniteRecursionFunctionOfFunction F β) ∧
+        y = Classical.arbitrary V) := by
   by_cases hβ : IsOrdinal β ∧ ExistsTransfiniteRecursionFunctionOfFunction F β
-  · exact Classical.choose hβ.2
-  · exact Classical.arbitrary V
+  · exact ⟨Classical.choose hβ.2, Or.inl ⟨hβ.1, hβ.2, Classical.choose_spec hβ.2⟩⟩
+  · exact ⟨Classical.arbitrary V, Or.inr ⟨hβ, rfl⟩⟩
+
+noncomputable def recursionFunctionOrDefault
+    (F : V → V) (β : V) : V :=
+  Classical.choose (recursionFunctionOrDefault_exists F β)
 
 lemma recursionFunctionOrDefault_spec_on
     (F : V → V) (β : Ordinal V)
     (hex : ExistsTransfiniteRecursionFunctionOfFunctionOn F β) :
     IsRecursionFunctionGraphOn F β (recursionFunctionOrDefault F β.val) := by
-  have hcond : IsOrdinal β.val ∧ ExistsTransfiniteRecursionFunctionOfFunction F β.val := ⟨β.ordinal, hex⟩
-  simp only [recursionFunctionOrDefault, hcond]
-  exact Classical.choose_spec hex
+  have hchosen := Classical.choose_spec (recursionFunctionOrDefault_exists F β.val)
+  rcases hchosen with ⟨_, _, hrec⟩ | ⟨hnex, _⟩
+  · simpa [recursionFunctionOrDefault] using hrec
+  · exact (hnex ⟨β.ordinal, hex⟩).elim
 
 lemma recursionFunctionOrDefault_eq_iff
     (F : V → V) (β y : V) :
@@ -220,23 +229,21 @@ lemma recursionFunctionOrDefault_eq_iff
       (¬(IsOrdinal β ∧ ExistsTransfiniteRecursionFunctionOfFunction F β) ∧
         y = Classical.arbitrary V) := by
   constructor
-  · intro hy; subst hy
-    by_cases hcond : IsOrdinal β ∧ ExistsTransfiniteRecursionFunctionOfFunction F β
-    · letI : IsOrdinal β := hcond.1
-      let βo : Ordinal V := IsOrdinal.toOrdinal β
-      have hexo : ExistsTransfiniteRecursionFunctionOfFunctionOn F βo := by
-        simpa [ExistsTransfiniteRecursionFunctionOfFunctionOn, βo] using hcond.2
-      left
-      refine ⟨hcond.1, hcond.2, ?_⟩
-      simpa [βo] using recursionFunctionOrDefault_spec_on (F := F) βo hexo
-    · right; exact ⟨hcond, by simp [recursionFunctionOrDefault, hcond]⟩
+  · intro hy
+    rw [hy]
+    exact Classical.choose_spec (recursionFunctionOrDefault_exists F β)
   · rintro (⟨hord, hex, hrecf⟩ | ⟨hnex, rfl⟩)
-    · let βo : Ordinal V := IsOrdinal.toOrdinal β
-      have hcond : IsOrdinal β ∧ ExistsTransfiniteRecursionFunctionOfFunction F β := ⟨hord, hex⟩
-      simp only [recursionFunctionOrDefault, hcond]
-      have hspec := Classical.choose_spec hex
-      exact isRecursionFunctionGraph_unique_on (F := F) (α := βo) (by simpa [βo] using hrecf) (by simpa [βo] using hspec)
-    · simp [recursionFunctionOrDefault, hnex]
+    · have hchosen := Classical.choose_spec (recursionFunctionOrDefault_exists F β)
+      rcases hchosen with ⟨_, _, hrecg⟩ | ⟨hnex, _⟩
+      · letI : IsOrdinal β := hord
+        let βo : Ordinal V := IsOrdinal.toOrdinal β
+        exact isRecursionFunctionGraph_unique_on (F := F) (α := βo)
+          (by simpa [βo] using hrecf) (by simpa [recursionFunctionOrDefault, βo] using hrecg)
+      · exact (hnex ⟨hord, hex⟩).elim
+    · have hchosen := Classical.choose_spec (recursionFunctionOrDefault_exists F β)
+      rcases hchosen with ⟨hord, hex, _⟩ | ⟨_, harb⟩
+      · exact (hnex ⟨hord, hex⟩).elim
+      · exact harb.symm
 
 instance recursionFunctionOrDefault_definable
     (F : V → V)

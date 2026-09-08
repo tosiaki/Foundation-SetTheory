@@ -113,6 +113,13 @@ public import Foundation.FirstOrder.SetTheory.Basic.Axioms
 public import Foundation.FirstOrder.SetTheory.Basic.Misc
 public import Foundation.FirstOrder.SetTheory.Basic.Model
 public import Foundation.FirstOrder.SetTheory.Function
+public import Foundation.FirstOrder.SetTheory.Topology
+public import Foundation.FirstOrder.SetTheory.PerfectTree
+public import Foundation.FirstOrder.SetTheory.TopologicalCardinality
+public import Foundation.FirstOrder.SetTheory.CantorBendixson
+public import Foundation.FirstOrder.SetTheory.BaireCategory
+public import Foundation.FirstOrder.SetTheory.Quotient
+public import Foundation.FirstOrder.SetTheory.Integer
 public import Foundation.FirstOrder.SetTheory.LoewenheimSkolem
 public import Foundation.FirstOrder.SetTheory.Ordinal
 public import Foundation.FirstOrder.SetTheory.Recursion

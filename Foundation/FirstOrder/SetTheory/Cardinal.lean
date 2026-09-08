@@ -2,6 +2,8 @@ module
 
 public import Foundation.FirstOrder.SetTheory.Recursion
 
+@[expose] public section
+
 namespace LO.FirstOrder.SetTheory
 
 variable {V : Type*} [SetStructure V] [Nonempty V] [V ⊧ₘ* 𝗭]
@@ -1595,6 +1597,28 @@ instance card_eq_definable : ℒₛₑₜ-relation[V] (fun κ X ↦ κ = card X)
 
 instance card.definable : ℒₛₑₜ-function₁[V] card := card_eq_definable
 
+/--
+A set is finite when it is equinumerous with some ordinal in `ω`.
+This safe formulation avoids relying on the default value of `card`.
+-/
+def IsFinite (X : V) : Prop := ∃ n, n ∈ (ω : V) ∧ X ≋ n
+
+instance IsFinite.definable : ℒₛₑₜ-predicate[V] IsFinite := by
+  letI : ℒₛₑₜ-relation[V] CardEQ := CardEQ.definable
+  unfold IsFinite
+  definability
+
+lemma IsFinite.of_mem_ω {n : V} (hnω : n ∈ (ω : V)) : IsFinite n :=
+  ⟨n, hnω, CardEQ.refl n⟩
+
+lemma IsFinite.card_eq [V ⊧ₘ* 𝗭𝗙] {X : V} (hX : IsFinite X) :
+    ∃ n, n ∈ (ω : V) ∧ card X = n := by
+  rcases hX with ⟨n, hnω, hXn⟩
+  have hnCard : IsCardinal n := isCardinal_of_mem_ω (V := V) hnω
+  have hcardX := card_spec (X := X) ⟨n, hnCard, CardEQ.symm hXn⟩
+  refine ⟨n, hnω, ?_⟩
+  exact eq_of_isCardinal_of_cardEQ hcardX.1 hnCard (CardEQ.trans hcardX.2 hXn)
+
 def IsCofinal (A X : V) : Prop := A ⊆ X ∧ ⋃ˢ A = X
 
 instance IsCofinal.definable : ℒₛₑₜ-relation[V] IsCofinal := by
@@ -2330,56 +2354,6 @@ lemma exists_isCofinalFunction_subset_of_isNondecreasingFunction_of_isCofinal [V
   exact exists_isCofinalFunction_subset_of_mem_function_of_isCofinal
     hβ hα hf.mem_function hCof
 
-private lemma replacement_graph_exists_on_of_definableRelation [V ⊧ₘ* 𝗭𝗙]
-    (X : V) (R : V → V → Prop) (hR : ℒₛₑₜ-relation[V] R)
-    (hfun : ∀ x : V, x ∈ X → ∃! y : V, R x y) :
-    ∃ f : V, IsFunction f ∧ domain f = X ∧
-      ∀ x ∈ X, ∀ y, ⟨x, y⟩ₖ ∈ f ↔ R x y := by
-  let S : V → V → Prop := fun x p ↦ ∃ y : V, R x y ∧ p = ⟨x, y⟩ₖ
-  have hS : ℒₛₑₜ-relation[V] S := by
-    letI : ℒₛₑₜ-relation[V] R := hR
-    change ℒₛₑₜ-relation[V] (fun x p ↦ ∃ y : V, R x y ∧ p = ⟨x, y⟩ₖ)
-    definability
-  have hfunS : ∀ x : V, x ∈ X → ∃! p : V, S x p := by
-    intro x hx
-    rcases hfun x hx with ⟨y, hy, hyu⟩
-    refine ⟨⟨x, y⟩ₖ, ⟨y, hy, rfl⟩, ?_⟩
-    intro p hp
-    rcases hp with ⟨y', hy', hp⟩
-    have : y' = y := hyu _ hy'
-    rcases this
-    simp [hp]
-  rcases replacement_exists_on (X := X) S hS hfunS with ⟨f, hf⟩
-  have hmem : ∀ p : V, p ∈ f ↔ ∃ x ∈ X, ∃ y, R x y ∧ p = ⟨x, y⟩ₖ := by
-    intro p
-    constructor
-    · intro hp
-      rcases (hf p).1 hp with ⟨x, hxX, hpS⟩
-      rcases hpS with ⟨y, hy, rfl⟩
-      exact ⟨x, hxX, y, hy, rfl⟩
-    · rintro ⟨x, hxX, y, hy, rfl⟩
-      exact (hf _).2 ⟨x, hxX, ⟨y, hy, rfl⟩⟩
-  have hgraph : ∀ x ∈ X, ∀ y, ⟨x, y⟩ₖ ∈ f ↔ R x y := by
-    intro x hxX y
-    constructor
-    · intro hxy
-      rcases (hmem _).1 hxy with ⟨x', hx'X, y', hy', hxy'⟩
-      rcases kpair_inj hxy' with ⟨rfl, rfl⟩
-      exact hy'
-    · intro hxy
-      exact (hmem _).2 ⟨x, hxX, y, hxy, rfl⟩
-  have hfFun : f ∈ range f ^ X := by
-    apply mem_function.intro
-    · intro p hp
-      rcases (hmem _).1 hp with ⟨x, hxX, y, -, rfl⟩
-      simpa [mem_prod_iff] using And.intro hxX (mem_range_iff.mpr ⟨x, by simpa⟩)
-    · intro x hxX
-      rcases hfun x hxX with ⟨y, hy, hyu⟩
-      refine ⟨y, (hgraph x hxX y).2 hy, ?_⟩
-      intro y' hxy'
-      exact hyu _ ((hgraph x hxX y').1 hxy')
-  exact ⟨f, IsFunction.of_mem hfFun, domain_eq_of_mem_function hfFun, hgraph⟩
-
 private lemma range_cardLE_of_mem_function_of_subset_of_isOrdinal [V ⊧ₘ* 𝗭𝗙]
     {f A β X : V}
     (hβ : IsOrdinal β) (hAβ : A ⊆ β) (hf : f ∈ X ^ A) :
@@ -2448,6 +2422,36 @@ private lemma range_cardLE_of_mem_function_of_subset_of_isOrdinal [V ⊧ₘ* �
     have hR₂ : R y₂ ξ := (hsGraph y₂ hy₂Range ξ).1 hy₂
     exact hR₁.2.1.symm.trans hR₂.2.1
   exact ⟨s, hsFun, hsInj⟩
+
+lemma range_cardLE_omega_of_mem_function_of_cardLE_omega [V ⊧ₘ* 𝗭𝗙]
+    {f A X : V}
+    (hA : A ≤# (ω : V)) (hf : f ∈ X ^ A) :
+    range f ≤# (ω : V) := by
+  rcases hA with ⟨e, heFun, heInj⟩
+  let g : V := compose (inverse e) f
+  have hInvFun : inverse e ∈ A ^ range e :=
+    inverse_mem_function_of_mem_function_of_injective heFun heInj
+  have hgFun : g ∈ X ^ range e := by
+    simpa [g] using compose_function hInvFun hf
+  have hgRange : range g = range f := by
+    apply subset_antisymm
+    · intro y hy
+      rcases mem_range_iff.mp hy with ⟨η, hηy⟩
+      rcases (show ∃ a, ⟨η, a⟩ₖ ∈ inverse e ∧ ⟨a, y⟩ₖ ∈ f from by
+        simpa [g] using hηy) with ⟨a, _hηa, hay⟩
+      exact mem_range_iff.mpr ⟨a, hay⟩
+    · intro y hy
+      rcases mem_range_iff.mp hy with ⟨a, hay⟩
+      have haA : a ∈ A := (mem_of_mem_functions hf hay).1
+      rcases exists_of_mem_function heFun a haA with ⟨η, _hηω, haη⟩
+      have hηa : ⟨η, a⟩ₖ ∈ inverse e := kpair_mem_inverse_iff.mpr haη
+      exact mem_range_iff.mpr ⟨η, by
+        simpa [g] using kpair_mem_compose_iff.mpr ⟨a, hηa, hay⟩⟩
+  have hRangeSubω : range e ⊆ (ω : V) := range_subset_of_mem_function heFun
+  have hgLeω : range g ≤# (ω : V) :=
+    range_cardLE_of_mem_function_of_subset_of_isOrdinal
+      (hβ := (inferInstance : IsOrdinal (ω : V))) hRangeSubω hgFun
+  simpa [hgRange] using hgLeω
 
 private lemma cardLE_power_of_nonempty_domain [V ⊧ₘ* 𝗭𝗙] {X Y : V} [IsNonempty X] :
     Y ≤# Y ^ X := by
@@ -3130,6 +3134,91 @@ lemma cardMul_eq_mulValue_of_mem_ω [V ⊧ₘ* 𝗭𝗙] {α β : V}
   exact eq_of_isCardinal_of_cardEQ hcardMul.1 hmulCard <|
     CardEQ.trans hcardMul.2 (CardEQ.symm hmulEQ)
 
+lemma mem_ω_of_isCardinal_subset_of_mem_ω {κ n : V}
+    (hκ : IsCardinal κ) (hκn : κ ⊆ n) (hnω : n ∈ (ω : V)) :
+    κ ∈ (ω : V) := by
+  letI : IsOrdinal κ := hκ.1
+  have hκω : κ ⊆ (ω : V) := subset_trans hκn (IsOrdinal.ω.transitive _ hnω)
+  rcases (IsOrdinal.subset_iff (α := κ) (β := (ω : V))).1 hκω with (hEq | hκω')
+  · have hωn : (ω : V) ⊆ n := by simpa [hEq] using hκn
+    have hnsubω : n ⊆ (ω : V) := IsOrdinal.ω.transitive _ hnω
+    have hEqn : n = (ω : V) := subset_antisymm hnsubω hωn
+    have : (ω : V) ∈ (ω : V) := by simp [hEqn] at hnω
+    exact False.elim ((mem_irrefl (ω : V)) this)
+  · exact hκω'
+
+lemma cardAdd_mem_ω_of_mem_ω [V ⊧ₘ* 𝗭𝗙] {α β : V}
+    (hαω : α ∈ (ω : V)) (hβω : β ∈ (ω : V)) :
+    cardAdd α β ∈ (ω : V) := by
+  simpa [cardAdd_eq_addValue_of_mem_ω (V := V) hαω hβω] using
+    (Ordinal.addValue_mem_ω
+      (α := ⟨α, IsOrdinal.of_mem hαω⟩)
+      (β := ⟨β, IsOrdinal.of_mem hβω⟩)
+      hαω hβω)
+
+lemma IsFinite.of_cardLE_mem_ω [V ⊧ₘ* 𝗭𝗙] {X n : V}
+    (hXn : X ≤# n) (hnω : n ∈ (ω : V)) :
+    IsFinite X := by
+  letI : IsOrdinal n := IsOrdinal.of_mem hnω
+  rcases hXn with ⟨f, hfFun, hfInj⟩
+  let R : V := range f
+  have hRsub : R ⊆ n := range_subset_of_mem_function hfFun
+  let hRwo : IsWellOrderOn (IsOrdinal.memRelOn R) R :=
+    IsOrdinal.wellOrderOn_memRelOn_subset (α := n) hRsub
+  rcases exists_isCardinal_cardEQ_of_wellOrderOn (V := V) hRwo with ⟨κ, hκ, hκR⟩
+  let β : Ordinal V := Ordinal.wellOrderType (IsOrdinal.memRelOn R) R hRwo
+  have hβsub : β.val ⊆ n :=
+    wellOrderTypeVal_memRelOn_subset_subset (α := n) (X := R) hRsub
+  rcases Ordinal.wellOrderType_isOrderIso
+      (S := IsOrdinal.memRelOn R) (Y := R) (hSwo := hRwo) with ⟨g, hg⟩
+  have hβR : β.val ≋ R := CardEQ.of_bijective (IsOrderIso.bijective hg)
+  have hκβ : κ ≋ β.val := CardEQ.trans hκR (CardEQ.symm hβR)
+  have hκsubβ : κ ⊆ β.val :=
+    IsCardinal.subset_of_cardEQ_of_isOrdinal hκ β.ordinal hκβ
+  have hκn : κ ⊆ n := subset_trans hκsubβ hβsub
+  have hκω : κ ∈ (ω : V) := mem_ω_of_isCardinal_subset_of_mem_ω hκ hκn hnω
+  have hBij : Bijective f X R := ⟨mem_function_range_of_mem_function hfFun, hfInj, rfl⟩
+  exact ⟨κ, hκω, CardEQ.trans (CardEQ.of_bijective hBij) (CardEQ.symm hκR)⟩
+
+lemma IsFinite.of_subset [V ⊧ₘ* 𝗭𝗙] {X Y : V}
+    (hXY : X ⊆ Y) (hY : IsFinite Y) :
+    IsFinite X := by
+  rcases hY with ⟨n, hnω, hYn⟩
+  exact IsFinite.of_cardLE_mem_ω (V := V) ((cardLE_of_subset hXY).trans hYn.le) hnω
+
+lemma IsFinite.sdiff [V ⊧ₘ* 𝗭𝗙] {X Y : V} (hX : IsFinite X) :
+    IsFinite (X \ Y) := by
+  refine IsFinite.of_subset (V := V) ?_ hX
+  intro z hz
+  exact (mem_sdiff_iff.mp hz).1
+
+lemma IsFinite.union [V ⊧ₘ* 𝗭𝗙] {X Y : V}
+    (hX : IsFinite X) (hY : IsFinite Y) :
+    IsFinite (X ∪ Y) := by
+  have hXd : IsFinite (X \ Y) := hX.sdiff (V := V) (Y := Y)
+  rcases hXd with ⟨m, hmω, hXm⟩
+  rcases hY with ⟨n, hnω, hYn⟩
+  have hdisj : (X \ Y) ∩ Y = ∅ := by
+    ext z
+    simp [mem_sdiff_iff]
+  have hUnionEq : orderedUnionCarrier (X \ Y) Y = X ∪ Y := by
+    ext z
+    by_cases hzY : z ∈ Y
+    · simp [orderedUnionCarrier, mem_sdiff_iff, hzY]
+    · simp [orderedUnionCarrier, mem_sdiff_iff, hzY]
+  have hProj : orderSumCarrier (X \ Y) Y ≋ X ∪ Y := by
+    have hIso := orderSumProjection_isOrderIso
+      (R := (∅ : V)) (X := X \ Y) (S := (∅ : V)) (Y := Y) hdisj
+    simpa [hUnionEq] using CardEQ.of_bijective (IsOrderIso.bijective hIso)
+  have hSum : orderSumCarrier (X \ Y) Y ≋ cardAdd m n := by
+    have hTagged : orderSumCarrier (X \ Y) Y ≋ orderSumCarrier m n :=
+      CardEQ.orderSumCarrier (V := V) hXm hYn
+    have hAdd : orderSumCarrier m n ≋ cardAdd m n :=
+      CardEQ.symm <| cardAdd_cardEQ_of_isOrdinal (V := V) (IsOrdinal.of_mem hmω) (IsOrdinal.of_mem hnω)
+    exact CardEQ.trans hTagged hAdd
+  exact ⟨cardAdd m n, cardAdd_mem_ω_of_mem_ω (V := V) hmω hnω,
+    CardEQ.trans (CardEQ.symm hProj) hSum⟩
+
 lemma card_eq_self_of_isCardinal {κ : V} (hκ : IsCardinal κ) : card κ = κ := by
   symm
   exact (card_eq_iff κ κ).2 <| Or.inl ⟨hκ, CardEQ.refl κ⟩
@@ -3342,6 +3431,138 @@ lemma cardMul_comm_of_isCardinal [V ⊧ₘ* 𝗭𝗙] {κ μ : V}
   exact eq_of_isCardinal_of_cardEQ hκμ.1 hμκ.1 <|
     CardEQ.trans hκμ.2 <|
       CardEQ.trans prod_cardEQ_comm (CardEQ.symm hμκ.2)
+
+lemma cardAdd_assoc_of_isCardinal [V ⊧ₘ* 𝗭𝗙] {κ μ ν : V}
+    (hκ : IsCardinal κ) (hμ : IsCardinal μ) (hν : IsCardinal ν) :
+    cardAdd (cardAdd κ μ) ν = cardAdd κ (cardAdd μ ν) := by
+  have hκμ := cardAdd_spec_of_isCardinal (V := V) hκ hμ
+  have hμν := cardAdd_spec_of_isCardinal (V := V) hμ hν
+  have hLeft := cardAdd_spec_of_isCardinal (V := V) hκμ.1 hν
+  have hRight := cardAdd_spec_of_isCardinal (V := V) hκ hμν.1
+  have h1 : cardAdd (cardAdd κ μ) ν ≋ orderSumCarrier (cardAdd κ μ) ν := hLeft.2
+  have h2 : orderSumCarrier (cardAdd κ μ) ν ≋ orderSumCarrier (orderSumCarrier κ μ) ν :=
+    CardEQ.orderSumCarrier (V := V) hκμ.2 (CardEQ.refl ν)
+  have h3 : orderSumCarrier (orderSumCarrier κ μ) ν ≋ orderSumCarrier κ (orderSumCarrier μ ν) :=
+    orderSumCarrier_cardEQ_assoc (X := κ) (Y := μ) (Z := ν)
+  have h4 : orderSumCarrier κ (orderSumCarrier μ ν) ≋ orderSumCarrier κ (cardAdd μ ν) :=
+    CardEQ.orderSumCarrier (V := V) (CardEQ.refl κ) (CardEQ.symm hμν.2)
+  have h5 : orderSumCarrier κ (cardAdd μ ν) ≋ cardAdd κ (cardAdd μ ν) :=
+    CardEQ.symm hRight.2
+  have hEq : cardAdd (cardAdd κ μ) ν ≋ cardAdd κ (cardAdd μ ν) := by
+    have h12 := CardEQ.trans
+      (X := cardAdd (cardAdd κ μ) ν)
+      (Y := orderSumCarrier (cardAdd κ μ) ν)
+      (Z := orderSumCarrier (orderSumCarrier κ μ) ν)
+      h1 h2
+    have h123 := CardEQ.trans
+      (X := cardAdd (cardAdd κ μ) ν)
+      (Y := orderSumCarrier (orderSumCarrier κ μ) ν)
+      (Z := orderSumCarrier κ (orderSumCarrier μ ν))
+      h12 h3
+    have h1234 := CardEQ.trans
+      (X := cardAdd (cardAdd κ μ) ν)
+      (Y := orderSumCarrier κ (orderSumCarrier μ ν))
+      (Z := orderSumCarrier κ (cardAdd μ ν))
+      h123 h4
+    exact CardEQ.trans
+      (X := cardAdd (cardAdd κ μ) ν)
+      (Y := orderSumCarrier κ (cardAdd μ ν))
+      (Z := cardAdd κ (cardAdd μ ν))
+      h1234 h5
+  exact eq_of_isCardinal_of_cardEQ hLeft.1 hRight.1 hEq
+
+lemma cardMul_assoc_of_isCardinal [V ⊧ₘ* 𝗭𝗙] {κ μ ν : V}
+    (hκ : IsCardinal κ) (hμ : IsCardinal μ) (hν : IsCardinal ν) :
+    cardMul (cardMul κ μ) ν = cardMul κ (cardMul μ ν) := by
+  have hκμ := cardMul_spec_of_isCardinal (V := V) hκ hμ
+  have hμν := cardMul_spec_of_isCardinal (V := V) hμ hν
+  have hLeft := cardMul_spec_of_isCardinal (V := V) hκμ.1 hν
+  have hRight := cardMul_spec_of_isCardinal (V := V) hκ hμν.1
+  have h1 : cardMul (cardMul κ μ) ν ≋ ((cardMul κ μ) ×ˢ ν) := hLeft.2
+  have h2 : ((cardMul κ μ) ×ˢ ν) ≋ ((κ ×ˢ μ) ×ˢ ν) :=
+    CardEQ.prod (V := V) hκμ.2 (CardEQ.refl ν)
+  have h3 : ((κ ×ˢ μ) ×ˢ ν) ≋ (κ ×ˢ (μ ×ˢ ν)) :=
+    prod_cardEQ_assoc (X := κ) (Y := μ) (Z := ν)
+  have h4 : (κ ×ˢ (μ ×ˢ ν)) ≋ (κ ×ˢ cardMul μ ν) :=
+    CardEQ.prod (V := V) (CardEQ.refl κ) (CardEQ.symm hμν.2)
+  have h5 : (κ ×ˢ cardMul μ ν) ≋ cardMul κ (cardMul μ ν) :=
+    CardEQ.symm hRight.2
+  have hEq : cardMul (cardMul κ μ) ν ≋ cardMul κ (cardMul μ ν) := by
+    have h12 := CardEQ.trans
+      (X := cardMul (cardMul κ μ) ν)
+      (Y := (cardMul κ μ) ×ˢ ν)
+      (Z := (κ ×ˢ μ) ×ˢ ν)
+      h1 h2
+    have h123 := CardEQ.trans
+      (X := cardMul (cardMul κ μ) ν)
+      (Y := (κ ×ˢ μ) ×ˢ ν)
+      (Z := κ ×ˢ (μ ×ˢ ν))
+      h12 h3
+    have h1234 := CardEQ.trans
+      (X := cardMul (cardMul κ μ) ν)
+      (Y := κ ×ˢ (μ ×ˢ ν))
+      (Z := κ ×ˢ cardMul μ ν)
+      h123 h4
+    exact CardEQ.trans
+      (X := cardMul (cardMul κ μ) ν)
+      (Y := κ ×ˢ cardMul μ ν)
+      (Z := cardMul κ (cardMul μ ν))
+      h1234 h5
+  exact eq_of_isCardinal_of_cardEQ hLeft.1 hRight.1 hEq
+
+lemma cardMul_distrib_left_of_isCardinal [V ⊧ₘ* 𝗭𝗙] {κ μ ν : V}
+    (hκ : IsCardinal κ) (hμ : IsCardinal μ) (hν : IsCardinal ν) :
+    cardMul κ (cardAdd μ ν) = cardAdd (cardMul κ μ) (cardMul κ ν) := by
+  have hκμ := cardMul_spec_of_isCardinal (V := V) hκ hμ
+  have hκν := cardMul_spec_of_isCardinal (V := V) hκ hν
+  have hμν := cardAdd_spec_of_isCardinal (V := V) hμ hν
+  have hLeft := cardMul_spec_of_isCardinal (V := V) hκ hμν.1
+  have hRight := cardAdd_spec_of_isCardinal (V := V) hκμ.1 hκν.1
+  have h1 : cardMul κ (cardAdd μ ν) ≋ (κ ×ˢ cardAdd μ ν) := hLeft.2
+  have h2 : (κ ×ˢ cardAdd μ ν) ≋ (κ ×ˢ orderSumCarrier μ ν) :=
+    CardEQ.prod (V := V) (CardEQ.refl κ) hμν.2
+  have h3 : (κ ×ˢ orderSumCarrier μ ν) ≋ orderSumCarrier (κ ×ˢ μ) (κ ×ˢ ν) :=
+    prod_orderSumCarrier_cardEQ_distrib (X := κ) (Y := μ) (Z := ν)
+  have h4 : orderSumCarrier (κ ×ˢ μ) (κ ×ˢ ν) ≋
+      orderSumCarrier (cardMul κ μ) (cardMul κ ν) :=
+    CardEQ.orderSumCarrier (V := V) (CardEQ.symm hκμ.2) (CardEQ.symm hκν.2)
+  have h5 : orderSumCarrier (cardMul κ μ) (cardMul κ ν) ≋
+      cardAdd (cardMul κ μ) (cardMul κ ν) :=
+    CardEQ.symm hRight.2
+  have hEq : cardMul κ (cardAdd μ ν) ≋ cardAdd (cardMul κ μ) (cardMul κ ν) := by
+    have h12 := CardEQ.trans
+      (X := cardMul κ (cardAdd μ ν))
+      (Y := κ ×ˢ cardAdd μ ν)
+      (Z := κ ×ˢ orderSumCarrier μ ν)
+      h1 h2
+    have h123 := CardEQ.trans
+      (X := cardMul κ (cardAdd μ ν))
+      (Y := κ ×ˢ orderSumCarrier μ ν)
+      (Z := orderSumCarrier (κ ×ˢ μ) (κ ×ˢ ν))
+      h12 h3
+    have h1234 := CardEQ.trans
+      (X := cardMul κ (cardAdd μ ν))
+      (Y := orderSumCarrier (κ ×ˢ μ) (κ ×ˢ ν))
+      (Z := orderSumCarrier (cardMul κ μ) (cardMul κ ν))
+      h123 h4
+    exact CardEQ.trans
+      (X := cardMul κ (cardAdd μ ν))
+      (Y := orderSumCarrier (cardMul κ μ) (cardMul κ ν))
+      (Z := cardAdd (cardMul κ μ) (cardMul κ ν))
+      h1234 h5
+  exact eq_of_isCardinal_of_cardEQ hLeft.1 hRight.1 hEq
+
+lemma cardMul_distrib_right_of_isCardinal [V ⊧ₘ* 𝗭𝗙] {κ μ ν : V}
+    (hκ : IsCardinal κ) (hμ : IsCardinal μ) (hν : IsCardinal ν) :
+    cardMul (cardAdd κ μ) ν = cardAdd (cardMul κ ν) (cardMul μ ν) := by
+  calc
+    cardMul (cardAdd κ μ) ν = cardMul ν (cardAdd κ μ) := by
+      rw [cardMul_comm_of_isCardinal (V := V)
+        (cardAdd_spec_of_isCardinal (V := V) hκ hμ).1 hν]
+    _ = cardAdd (cardMul ν κ) (cardMul ν μ) := by
+      rw [cardMul_distrib_left_of_isCardinal (V := V) hν hκ hμ]
+    _ = cardAdd (cardMul κ ν) (cardMul μ ν) := by
+      rw [cardMul_comm_of_isCardinal (V := V) hν hκ, cardMul_comm_of_isCardinal (V := V) hν hμ]
 
 lemma cardAdd_eq_self_of_isCardinal_of_ω_subset_of_subset
     [V ⊧ₘ* 𝗭𝗙] {κ μ : V}
@@ -3658,7 +3879,7 @@ lemma coveringNumber_eq_cofinality_of_isCardinal_of_ω_subset [V ⊧ₘ* 𝗭�
             ξ ∈ α ∧ x ∈ f ‘ ξ ∧
             (∀ ν : V, ν ∈ α → ν ∈ ξ → x ∉ f ‘ ν) ∧
             r = Ordinal.wellOrderTypeValTotal (IsOrdinal.memRelOn (f ‘ ξ ∩ x)) (f ‘ ξ ∩ x))
-        definability
+        definability --slow
       have hSfun : ∀ x : V, x ∈ κ → ∃! p : V, S x p := by
         intro x hxκ
         have hxUnion : x ∈ ⋃ˢ range f := by simpa [hf.2.2] using hxκ
@@ -3669,7 +3890,7 @@ lemma coveringNumber_eq_cofinality_of_isCardinal_of_ω_subset [V ⊧ₘ* 𝗭�
         have hQ : ℒₛₑₜ-predicate[V] Q := by
           letI : ℒₛₑₜ-function₂[V] value := value.definable
           change ℒₛₑₜ-predicate[V] (fun ξ ↦ ξ ∈ α ∧ x ∈ f ‘ ξ)
-          definability
+          definability --slow
         have hExQ : ∃ ξ : V, IsOrdinal ξ ∧ Q ξ := by
           refine ⟨ξ₀, hαcard.1.of_mem hξ₀α, hξ₀α, ?_⟩
           have hVal : f ‘ ξ₀ = Y := value_eq_of_kpair_mem hfFun hξ₀Y
@@ -3824,7 +4045,7 @@ private lemma exists_mem_function_not_mem_range_of_mem_function_of_subset_of_isC
         (∀ β : V, β ∈ A → β ∈ c ‘ ξ → (F ‘ β) ‘ ξ ≠ y) ∧
         ∀ ν : V, IsOrdinal ν → ν ∈ κ →
           (∀ β : V, β ∈ A → β ∈ c ‘ ξ → (F ‘ β) ‘ ξ ≠ ν) → y ⊆ ν)
-    definability
+    definability --slow
   have hDfun : ∀ ξ : V, ξ ∈ δ → ∃! y : V, D ξ y := by
     intro ξ hξδ
     have hcξκ : c ‘ ξ ∈ κ := hc.isCofinal.1 _ (value_mem_range hcFun hξδ)
@@ -3834,7 +4055,7 @@ private lemma exists_mem_function_not_mem_range_of_mem_function_of_subset_of_isC
     have hHdef : ℒₛₑₜ-function₁[V] H := by
       letI : ℒₛₑₜ-function₂[V] value := value.definable
       change ℒₛₑₜ-function₁[V] (fun β ↦ (F ‘ β) ‘ ξ)
-      definability
+      definability --slow
     have hHmap : ∀ β ∈ B, H β ∈ κ := by
       intro β hβB
       have hβA : β ∈ A := (mem_inter_iff.mp hβB).1
@@ -3859,7 +4080,7 @@ private lemma exists_mem_function_not_mem_range_of_mem_function_of_subset_of_isC
       letI : ℒₛₑₜ-function₂[V] value := value.definable
       change ℒₛₑₜ-predicate[V] (fun y ↦
         y ∈ κ ∧ ∀ β : V, β ∈ A → β ∈ c ‘ ξ → (F ‘ β) ‘ ξ ≠ y)
-      definability
+      definability --slow
     have hExQ : ∃ y : V, IsOrdinal y ∧ Q y := by
       have hMiss : ∃ y, y ∈ κ ∧ y ∉ range e := by
         by_contra hNo

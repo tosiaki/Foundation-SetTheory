@@ -1,0 +1,15 @@
+[safe]
+	directory = C:/Users/aworl/Foundation
+	directory = C:/Users/aworl/Foundation/.lake/packages/aesop
+	directory = C:/Users/aworl/Foundation/.lake/packages/batteries
+	directory = C:/Users/aworl/Foundation/.lake/packages/BibtexQuery
+	directory = C:/Users/aworl/Foundation/.lake/packages/Cli
+	directory = C:/Users/aworl/Foundation/.lake/packages/doc-gen4
+	directory = C:/Users/aworl/Foundation/.lake/packages/importGraph
+	directory = C:/Users/aworl/Foundation/.lake/packages/LeanSearchClient
+	directory = C:/Users/aworl/Foundation/.lake/packages/mathlib
+	directory = C:/Users/aworl/Foundation/.lake/packages/MD4Lean
+	directory = C:/Users/aworl/Foundation/.lake/packages/plausible
+	directory = C:/Users/aworl/Foundation/.lake/packages/proofwidgets
+	directory = C:/Users/aworl/Foundation/.lake/packages/Qq
+	directory = C:/Users/aworl/Foundation/.lake/packages/UnicodeBasic
