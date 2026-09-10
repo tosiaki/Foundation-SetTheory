@@ -2,41 +2,13 @@ module
 
 public import Foundation.FirstOrder.SetTheory.Topology
 public import Foundation.FirstOrder.SetTheory.PerfectTree
+public import Foundation.FirstOrder.SetTheory.CardinalExponentiation
 
 @[expose] public section
 
 namespace LO.FirstOrder.SetTheory
 
 variable {V : Type*} [SetStructure V] [Nonempty V] [V ⊧ₘ* 𝗭]
-
-/-- Direct image under an injection gives an injection between power sets.
-The graph is obtained by Separation, without any choice principle. -/
-lemma CardLE.power {X Y : V} (h : X ≤# Y) : ℘ X ≤# ℘ Y := by
-  rcases h with ⟨e, he, heInj⟩
-  have hDef : ℒₛₑₜ-function₁[V] (fun A ↦ e “ A) := by definability
-  have hMem : ∀ A ∈ ℘ X, (e “ A) ∈ ℘ Y := by
-    intro A _hA
-    apply mem_power_iff.mpr
-    intro y hy
-    rcases mem_image_iff.mp hy with ⟨x, _hx, hxy⟩
-    exact (mem_of_mem_functions he hxy).2
-  rcases graph_exists_mem_function_of_definableFunction
-      (℘ X) (℘ Y) (fun A ↦ e “ A) hDef hMem with ⟨f, hf, hGraph⟩
-  refine ⟨f, hf, ?_⟩
-  intro A B C hAC hBC
-  have hA := mem_power_iff.mp (mem_of_mem_functions hf hAC).1
-  have hB := mem_power_iff.mp (mem_of_mem_functions hf hBC).1
-  have hEq : (e “ A) = (e “ B) :=
-    ((hGraph A (mem_of_mem_functions hf hAC).1 C).1 hAC).symm.trans
-      ((hGraph B (mem_of_mem_functions hf hBC).1 C).1 hBC)
-  have hSub : ∀ P Q : V, P ⊆ X → (e “ P) = (e “ Q) → P ⊆ Q := by
-    intro P Q hPX hPQ x hx
-    rcases exists_of_mem_function he x (hPX x hx) with ⟨y, _hy, hxy⟩
-    have hyQ : y ∈ (e “ Q) := hPQ ▸ mem_image_iff.mpr ⟨x, hx, hxy⟩
-    rcases mem_image_iff.mp hyQ with ⟨z, hz, hzy⟩
-    exact (heInj x z y hxy hzy).symm ▸ hz
-  ext x
-  exact ⟨fun hx ↦ hSub A B hA hEq x hx, fun hx ↦ hSub B A hB hEq.symm x hx⟩
 
 /-- The set of all members of a basis containing a given point. -/
 noncomputable def basisMembership (B x : V) : V := {U ∈ B ; x ∈ U}
@@ -193,17 +165,12 @@ lemma reals_cardEQ_cantor : (reals : V) ≋ ((2 : V) ^ (ω : V)) := by
   simpa using (realMetricSpace_isPolishMetricSpace (V := V)).space_cardEQ_cantor_of_nonempty_perfect
     hPerfect (by simpa using (show IsNonempty (reals : V) from ⟨realZero, realZero_mem_reals⟩))
 
-/-- Coding a sequence by its graph avoids exponentiation identities:
-`ω^ω` embeds in `P(ω × ω)`, and `2^ω` embeds in `ω^ω` by inclusion. -/
+/-- The general choice-free exponentiation comparison gives `ω^ω ≋ 2^ω`. -/
 lemma omega_pow_omega_cardEQ_cantor :
     ((ω : V) ^ (ω : V)) ≋ ((2 : V) ^ (ω : V)) := by
-  constructor
-  · exact (cardLE_of_subset (function_subset_power_prod (ω : V) (ω : V))).trans
-      ((omega_prod_cardLE_omega (V := V)).power.trans (two_pow_cardEQ_power (ω : V)).2)
-  · apply cardLE_of_subset
-    apply function_subset_function_of_subset
-    intro n hn
-    rcases (mem_two_iff n).mp hn with rfl | rfl <;> simp
+  apply function_cardEQ_two_pow_of_subset isCardinal_ω (subset_refl _) ?_ (subset_refl _)
+  intro n hn
+  rcases (mem_two_iff n).mp hn with rfl | rfl <;> simp
 
 omit [V ⊧ₘ* 𝗭𝗙] in
 /-- A countable product of the constant discrete space on `X` has carrier `X^ω`. -/

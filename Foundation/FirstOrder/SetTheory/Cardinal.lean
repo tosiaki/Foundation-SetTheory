@@ -2727,7 +2727,7 @@ instance IsRegular.definable : ℒₛₑₜ-predicate[V] IsRegular := by
   definability
 
 def IsWeaklyInaccessible [V ⊧ₘ* 𝗭𝗙] (κ : V) : Prop :=
-  IsLimitCardinal κ ∧ IsRegular κ
+  IsLimitCardinal κ ∧ IsRegular κ ∧ κ ≠ ω
 
 instance IsWeaklyInaccessible.definable [V ⊧ₘ* 𝗭𝗙] :
     ℒₛₑₜ-predicate[V] IsWeaklyInaccessible := by
