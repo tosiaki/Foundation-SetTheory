@@ -1,0 +1,17 @@
+import Foundation.FirstOrder.SetTheory.AronszajnTree
+import Foundation.FirstOrder.SetTheory.RationalSuccessorLevels
+
+open LO FirstOrder SetTheory
+
+#print axioms IsSuslinTree.isAronszajnTree
+#print axioms IsIncreasingRationalSequence.injective
+#print axioms IsIncreasingRationalSequence.domain_countable
+#print axioms IsIncreasingRationalSequence.restrict
+#print axioms empty_increasingRationalSequence
+#print axioms empty_hasRationalHeadroom
+#print axioms IsIncreasingRationalSequence.exists_append_with_headroom
+#print axioms rationalSequenceAppend_restrict
+#print axioms rationalSuccessorLevel_increasing
+#print axioms rationalSuccessorLevel_restrict
+#print axioms rationalSuccessorLevel_extends
+#print axioms rationalSuccessorLevel_countable

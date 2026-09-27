@@ -1,0 +1,11 @@
+import Foundation.FirstOrder.SetTheory.RationalLimitLevels
+
+open LO FirstOrder SetTheory
+
+#print axioms increasingRationalSequence_sUnion
+#print axioms rationalUpperBound_sUnion
+#print axioms rationalHeadroom_sUnion
+#print axioms increasingRationalSequence_sUnion_restrict
+#print axioms exists_bounded_rational_limit_extension
+#print axioms exists_countable_rational_limit_level
+#print axioms exists_countable_rational_limit_level_of_countable
