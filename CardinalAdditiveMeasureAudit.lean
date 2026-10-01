@@ -1,0 +1,37 @@
+import Foundation.FirstOrder.SetTheory.CardinalAdditiveMeasure
+import Foundation.FirstOrder.SetTheory.MeasureIndexedSubsum
+import Foundation.FirstOrder.SetTheory.ProbabilityMeasureUncountable
+import Foundation.FirstOrder.SetTheory.NullIdealCardinalAdditivity
+
+open LO FirstOrder SetTheory
+
+#print axioms IsFiniteIndexedRealSubsum.definable
+#print axioms finiteRealSubsums.definable
+#print axioms HasIndexedRealSum.definable
+#print axioms zero_mem_finiteRealSubsums
+#print axioms HasIndexedRealSum.unique
+#print axioms HasIndexedRealSum.nonneg
+#print axioms IsFiniteIndexedRealSubsum.eq_zero
+#print axioms HasIndexedRealSum.eq_zero_of_terms_zero
+#print axioms hasIndexedRealSum_zero
+#print axioms IsCardinalAdditiveMeasureOn.definable
+#print axioms IsRealValuedMeasurableCardinal.definable
+#print axioms IsCardinalAdditiveMeasureOn.nullIdeal_cardinalComplete
+#print axioms IsRealPartialSumSequence.partialSum_mem_finiteRealSubsums
+#print axioms HasNonnegativeRealSum.le_indexedRealSum
+#print axioms IsMeasureOn.finiteIndexedSubsum_le
+#print axioms IsMeasureOn.exists_indexedRealSum
+#print axioms IsMeasureOn.indexedSum_sequence_union
+#print axioms HasNontrivialProbabilityMeasure.not_countable
+#print axioms HasNontrivialProbabilityMeasure.uncountable
+#print axioms IsLeastProbabilityMeasureCardinal.uncountable
+#print axioms countable_index_of_disjoint_nonempty
+#print axioms measurePositiveSupport.definable
+#print axioms IsMeasureOn.positiveSupport_countable
+#print axioms IsMeasureOn.partialSum_eq_finite_union
+#print axioms IsMeasureOn.finite_union_mem_subsums
+#print axioms IsMeasureOn.countable_subfamily_le_sum
+#print axioms IsMeasureOn.cardinalAdditive_of_nullIdeal_complete
+#print axioms IsProbabilityMeasureOn.cardinalAdditive_iff_nullIdeal_complete
+#print axioms IsLeastProbabilityMeasureCardinal.cardinalAdditive
+#print axioms IsLeastProbabilityMeasureCardinal.isRealValuedMeasurable

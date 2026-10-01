@@ -1,0 +1,11 @@
+import Foundation.FirstOrder.SetTheory.MeasurableInaccessible
+
+open LO FirstOrder SetTheory
+
+#print axioms IsUltrafilterOn.small_complement_mem
+#print axioms IsUltrafilterOn.member_cardEQ_of_cardinalComplete
+#print axioms IsMeasurableCardinal.isRegular
+#print axioms ultrafilterSide.definable
+#print axioms IsMeasurableCardinal.not_cardLE_binary_power
+#print axioms IsMeasurableCardinal.isStrongLimitCardinal
+#print axioms IsMeasurableCardinal.isInaccessible

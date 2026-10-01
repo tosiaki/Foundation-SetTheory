@@ -1,0 +1,9 @@
+import Foundation.FirstOrder.SetTheory.NormalUltrafilterNormalization
+
+open LO FirstOrder SetTheory
+#print axioms no_ultrafilter_function_descent
+#print axioms exists_ultrafilter_minimal_function
+#print axioms IsUltrafilterOn.constant_of_not_unbounded
+#print axioms IsUltrafilterOn.identity_unbounded
+#print axioms IsUltrafilterOn.exists_normal_pushforward
+#print axioms IsMeasurableCardinal.exists_normal_ultrafilter

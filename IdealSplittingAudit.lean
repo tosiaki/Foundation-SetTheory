@@ -1,0 +1,21 @@
+import Foundation.FirstOrder.SetTheory.IdealLimitLevels
+import Foundation.FirstOrder.SetTheory.IdealDescendingChains
+
+open LO FirstOrder SetTheory
+
+#print axioms idealSplitCandidates.definable
+#print axioms IsIdealSplitSelector.definable
+#print axioms IsAtomlessIdealOn.exists_splitSelector
+#print axioms IsPositiveDisjointFamily.definable
+#print axioms idealSplitLevel.definable
+#print axioms IsIdealSplitSelector.child_spec
+#print axioms IsIdealSplitSelector.splitLevel_positiveDisjoint
+#print axioms IsIdealSplitSelector.splitLevel_union
+#print axioms IsIdealSplitSelector.splitLevel_countable
+#print axioms HasCountableDisjointPositiveSets.countable_indices
+#print axioms HasCountableDisjointPositiveSets.decreasing_length_countable
+#print axioms idealLimitPieces.definable
+#print axioms idealLimitPieces_disjoint
+#print axioms mem_union_idealLimitPieces
+#print axioms idealLimitPieces_positiveDisjoint
+#print axioms idealLimitPieces_positive_countable

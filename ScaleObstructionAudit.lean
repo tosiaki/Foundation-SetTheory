@@ -1,0 +1,13 @@
+import Foundation.FirstOrder.SetTheory.DominatingScaleObstruction
+
+open LO FirstOrder SetTheory
+
+#print axioms HasChoice.exists_positive_summable_budget
+#print axioms IsMeasureOn.add_complement
+#print axioms IsMeasureOn.complement_lt_of_lower_bound
+#print axioms IsMeasureOn.exists_finite_cutoff
+#print axioms natCoordinateTail.fixed_definable
+#print axioms IsMeasureOn.exists_coordinate_cutoff
+#print axioms IsMeasureOn.exists_coordinate_cutoffs
+#print axioms IsMeasureOn.exists_positive_bounded_subfamily
+#print axioms IsNatDominatingScale.not_realValuedMeasurable

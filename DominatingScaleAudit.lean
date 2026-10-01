@@ -1,0 +1,14 @@
+import Foundation.FirstOrder.SetTheory.DominatingScaleMeasure
+import Foundation.FirstOrder.SetTheory.ContinuumMeasureNotCH
+
+open LO FirstOrder SetTheory
+
+#print axioms NatEventuallyLE.definable
+#print axioms NatEventuallyLT.definable
+#print axioms IsNatDominatingScale.definable
+#print axioms IsNatDominatingScale.bounded_indices_subset_initial
+#print axioms IsNatDominatingScale.bounded_indices_null
+#print axioms IsNatDominatingScale.bounded_indices_measure_zero
+#print axioms HasNontrivialProbabilityMeasure.of_cardLE
+#print axioms no_nontrivial_probability_omegaOne
+#print axioms HasNontrivialProbabilityMeasure.continuum_gt_omegaOne

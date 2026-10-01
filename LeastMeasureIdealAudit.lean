@@ -1,0 +1,30 @@
+import Foundation.FirstOrder.SetTheory.LeastProbabilityMeasure
+import Foundation.FirstOrder.SetTheory.LeastCountableChainIdeal
+
+open LO FirstOrder SetTheory
+
+#print axioms measureNullIdeal.definable
+#print axioms IsMeasureOn.nullIdeal_sigmaComplete
+#print axioms IsProbabilityMeasureOn.nullIdeal_sigmaComplete
+#print axioms IsNontrivialMeasureOn.singleton_mem_nullIdeal
+#print axioms HasNontrivialProbabilityMeasure.definable
+#print axioms IsLeastProbabilityMeasureCardinal.definable
+#print axioms HasCountableDisjointPositiveSets.definable
+#print axioms idealPushforward.definable
+#print axioms IsIdealOn.pushforward
+#print axioms IsSigmaCompleteIdealOn.pushforward
+#print axioms HasCountableDisjointPositiveSets.pushforward
+#print axioms exists_first_cover_index
+#print axioms exists_smaller_cardinal_enumeration
+#print axioms HasSingletonCountableChainSigmaIdeal.definable
+#print axioms IsLeastCountableChainIdealCardinal.definable
+#print axioms IsSigmaCompleteIdealOn.smaller_countableChain_of_failure
+#print axioms IsLeastCountableChainIdealCardinal.cardinalComplete
+#print axioms realMulNonneg.definable
+#print axioms realMul.definable
+#print axioms realInv_pos
+#print axioms HasNonnegativeRealSum.scale
+#print axioms IsMeasureOn.exists_scaled_pushforward
+#print axioms IsMeasureOn.nontrivial_probability_pushforward
+#print axioms IsMeasureOn.smaller_probability_of_null_union
+#print axioms IsLeastProbabilityMeasureCardinal.nullIdeal_cardinalComplete

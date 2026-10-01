@@ -1,0 +1,5 @@
+import Foundation.FirstOrder.SetTheory.CHDominatingScale
+
+open LO FirstOrder SetTheory
+#print axioms exists_natDominatingScale_of_enumeration
+#print axioms exists_natDominatingScale_of_CH

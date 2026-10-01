@@ -1,6 +1,7 @@
 module
 
 public import Foundation.FirstOrder.SetTheory.BooleanFilters
+import Mathlib.Tactic.FinCases
 
 @[expose] public section
 
@@ -24,18 +25,52 @@ instance BooleanLowerBound.definable : Language.DefinableRel₆ ℒₛₑₜ (Bo
   unfold BooleanLowerBound booleanOrder booleanDifference
   definability
 instance IsBooleanMeet.definable : Language.DefinableRel₆ ℒₛₑₜ (IsBooleanMeet (V := V)) := by
-  unfold IsBooleanMeet BooleanLowerBound booleanOrder booleanDifference
-  definability
+  unfold IsBooleanMeet
+  apply Language.Definable.and
+  · exact BooleanLowerBound.definable
+  · apply Language.Definable.all
+    apply Language.Definable.imp
+    · exact BooleanLowerBound.definable.retraction ![1, 2, 3, 4, 5, 0]
+    · apply Language.DefinableRel.comp (P := Membership.mem)
+      · exact Language.DefinableFunction₄.comp (F := booleanOrder)
+          (by definability) (by definability) (by definability) (by definability)
+      · definability
 instance HasBooleanFIP.definable : ℒₛₑₜ-relation₅[V] HasBooleanFIP := by
-  unfold HasBooleanFIP BooleanLowerBound booleanOrder booleanDifference
-  definability
+  unfold HasBooleanFIP
+  apply Language.Definable.and
+  · definability
+  · apply Language.Definable.all
+    apply Language.Definable.imp
+    · definability
+    · apply Language.Definable.imp
+      · definability
+      · apply Language.Definable.exs
+        apply Language.Definable.and
+        · exact BooleanLowerBound.definable.retraction ![3, 4, 5, 6, 1, 0]
+        · definability
 
 /-- Elements above the meet of some finite subfamily. Expressing this as
 being above every lower bound avoids choosing a meet or an enumeration. -/
 noncomputable def generatedBooleanFilter (S B m c z : V) : V :=
   sep B (fun a ↦ ∃ H : V, H ⊆ S ∧ IsFinite H ∧
     ∀ b : V, BooleanLowerBound B m c z H b → ⟨b, a⟩ₖ ∈ booleanOrder B m c z)
-    (by unfold BooleanLowerBound booleanOrder booleanDifference; definability)
+    (by
+      apply Language.Definable.exs
+      apply Language.Definable.and
+      · definability
+      · apply Language.Definable.and
+        · definability
+        · apply Language.Definable.all
+          apply Language.Definable.imp
+          · exact Language.Definable.substitution
+              (f := ![(fun _ : Fin 3 → V ↦ B), (fun _ ↦ m), (fun _ ↦ c), (fun _ ↦ z),
+                (fun v ↦ v 1), (fun v ↦ v 0)])
+              BooleanLowerBound.definable (by intro i; fin_cases i <;> definability)
+          · apply Language.DefinableRel.comp (P := Membership.mem)
+            · exact Language.DefinableFunction.const _
+            · exact Language.DefinableFunction₂.comp (F := kpair)
+                (Language.DefinableFunction.projection 0)
+                (Language.DefinableFunction.projection 2))
 
 @[simp] theorem mem_generatedBooleanFilter {S B m c z a : V} :
     a ∈ generatedBooleanFilter S B m c z ↔ a ∈ B ∧ ∃ H : V, H ⊆ S ∧ IsFinite H ∧
@@ -46,8 +81,23 @@ instance generatedBooleanFilter.definable : Language.DefinableFunction₅ ℒₛ
   have hd : Language.DefinableRel₆ ℒₛₑₜ (fun F S B m c z : V ↦ ∀ a,
       a ∈ F ↔ a ∈ B ∧ ∃ H : V, H ⊆ S ∧ IsFinite H ∧
         ∀ b : V, BooleanLowerBound B m c z H b → ⟨b, a⟩ₖ ∈ booleanOrder B m c z) := by
-    unfold BooleanLowerBound booleanOrder booleanDifference
-    definability
+    apply Language.Definable.all
+    apply Language.Definable.biconditional
+    · definability
+    · apply Language.Definable.and
+      · definability
+      · apply Language.Definable.exs
+        apply Language.Definable.and
+        · definability
+        · apply Language.Definable.and
+          · definability
+          · apply Language.Definable.all
+            apply Language.Definable.imp
+            · exact BooleanLowerBound.definable.retraction ![5, 6, 7, 8, 1, 0]
+            · apply Language.DefinableRel.comp (P := Membership.mem)
+              · exact Language.DefinableFunction₄.comp (F := booleanOrder)
+                  (by definability) (by definability) (by definability) (by definability)
+              · definability
   apply hd.of_iff
   intro v
   change v 0 = generatedBooleanFilter (v 1) (v 2) (v 3) (v 4) (v 5) ↔ _
@@ -62,7 +112,14 @@ include h
 theorem finite_meet_exists {H : V} (hFin : IsFinite H) (hHB : H ⊆ B) :
     ∃ b : V, IsBooleanMeet B m c z H b := by
   have hAll := finiteSet_induction (P := fun H : V ↦ H ⊆ B → ∃ b : V, IsBooleanMeet B m c z H b)
-    (by unfold IsBooleanMeet BooleanLowerBound booleanOrder booleanDifference; definability) (by
+    (by
+      apply Language.Definable.imp
+      · definability
+      · apply Language.Definable.exs
+        exact Language.Definable.substitution
+          (f := ![(fun _ : Fin 2 → V ↦ B), (fun _ ↦ m), (fun _ ↦ c), (fun _ ↦ z),
+            (fun v ↦ v 1), (fun v ↦ v 0)])
+          IsBooleanMeet.definable (by intro i; fin_cases i <;> definability)) (by
       intro _
       exact ⟨o, ⟨h.one_mem, by simp⟩, fun d hd ↦ h.le_one hd.1⟩) (by
       intro x H ih hIns
@@ -100,7 +157,16 @@ theorem booleanFIP_iff_finite_meets_nonzero {S : V} : HasBooleanFIP S B m c z �
 theorem filter_finite_lower_bound {F H : V} (hF : IsBooleanFilterOn F B j m c z o)
     (hFin : IsFinite H) (hHF : H ⊆ F) : ∃ b ∈ F, BooleanLowerBound B m c z H b := by
   have hAll := finiteSet_induction (P := fun H : V ↦ H ⊆ F → ∃ b ∈ F, BooleanLowerBound B m c z H b)
-    (by unfold BooleanLowerBound booleanOrder booleanDifference; definability) (by
+    (by
+      apply Language.Definable.imp
+      · definability
+      · apply Language.Definable.exs
+        apply Language.Definable.and
+        · definability
+        · exact Language.Definable.substitution
+            (f := ![(fun _ : Fin 2 → V ↦ B), (fun _ ↦ m), (fun _ ↦ c), (fun _ ↦ z),
+              (fun v ↦ v 1), (fun v ↦ v 0)])
+            BooleanLowerBound.definable (by intro i; fin_cases i <;> definability)) (by
       intro _
       exact ⟨o, hF.one_mem, h.one_mem, by simp⟩) (by
       intro x H ih hIns

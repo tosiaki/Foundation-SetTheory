@@ -1,0 +1,9 @@
+import Foundation.FirstOrder.SetTheory.MeasurableWeaklyCompact
+
+open LO FirstOrder SetTheory
+#print axioms IsUltrafilterOn.pushforward_cardinalComplete
+#print axioms IsUltrafilterOn.pushforward_member_cardLE
+#print axioms IsCardinalTree.ultrafilter_cone_at_level
+#print axioms IsCardinalTree.chain_of_complete_uniform_ultrafilter
+#print axioms IsMeasurableCardinal.hasTreeProperty
+#print axioms IsMeasurableCardinal.isWeaklyCompact

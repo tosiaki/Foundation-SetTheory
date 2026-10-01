@@ -1,0 +1,11 @@
+import Foundation.FirstOrder.SetTheory.NormalUltrafilterPressingDown
+
+open LO FirstOrder SetTheory
+#print axioms IsNormalIdealOn.pressingDown
+#print axioms diagonalWitnessIndex_spec
+#print axioms HasIdealPressingDown.isNormalIdeal
+#print axioms isNormalIdealOn_iff_pressingDown
+#print axioms isNormalIdealOn_iff_positive_constant_subset
+#print axioms IsNormalFilterOn.pressingDown_ultrafilter
+#print axioms IsUltrafilterOn.isNormal_of_pressingDown
+#print axioms isNormalFilterOn_iff_ultrafilter_pressingDown

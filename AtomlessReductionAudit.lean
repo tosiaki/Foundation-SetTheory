@@ -1,0 +1,35 @@
+import Foundation.FirstOrder.SetTheory.IdealAtomMeasurable
+import Foundation.FirstOrder.SetTheory.MeasureAtomMeasurable
+import Foundation.FirstOrder.SetTheory.NullFiberObstruction
+
+open LO FirstOrder SetTheory
+
+#print axioms idealRestriction.definable
+#print axioms IsPrimeIdealOn.definable
+#print axioms IsIdealAtom.definable
+#print axioms IsAtomlessIdealOn.definable
+#print axioms IsIdealOn.restriction
+#print axioms IsSigmaCompleteIdealOn.restriction
+#print axioms IsCardinalCompleteIdealOn.restriction
+#print axioms HasCountableDisjointPositiveSets.restriction
+#print axioms IsIdealOn.atom_iff_prime_restriction
+#print axioms IsIdealOn.split_of_not_atom
+#print axioms IsIdealOn.prime_restriction_or_atomless
+#print axioms IsAtomlessMeasureOn.definable
+#print axioms IsMeasureOn.atom_iff_nullIdeal_atom
+#print axioms IsAtomlessMeasureOn.nullIdeal_atomless
+#print axioms IsAtomlessMeasureOn.split_positive
+#print axioms IsMeasureOn.nullIdeal_countableDisjointPositive
+#print axioms idealConullFilter.definable
+#print axioms IsIdealOn.conullFilter
+#print axioms IsIdealAtom.conull_ultrafilter
+#print axioms IsCardinalCompleteIdealOn.conullFilter_cardinalComplete
+#print axioms IsCardinalCompleteIdealOn.measurable_of_atom
+#print axioms IsCardinalCompleteIdealOn.measurable_or_atomless
+#print axioms IsMeasureOn.conullFilter_cardinalComplete
+#print axioms IsCardinalAdditiveMeasureOn.measurable_of_atom
+#print axioms IsRealValuedMeasurableCardinal.measurable_or_atomless
+#print axioms IsCardinalCompleteIdealOn.not_small_null_fiber_target
+#print axioms IsCardinalAdditiveMeasureOn.not_small_null_fiber_target
+#print axioms IsCardinalCompleteIdealOn.cardLE_null_fiber_target
+#print axioms IsCardinalAdditiveMeasureOn.cardLE_null_fiber_target

@@ -1,0 +1,9 @@
+import Foundation.FirstOrder.SetTheory.MeasurableMahlo
+
+open LO FirstOrder SetTheory
+#print axioms IsNormalFilterOn.no_fixed_cofinal_matrix
+#print axioms IsUltrafilterOn.containsFinalSegments_of_cardinalComplete
+#print axioms IsNormalFilterOn.regularCardinals_mem
+#print axioms IsNormalFilterOn.member_stationary
+#print axioms IsMeasurableCardinal.regularCardinals_stationary
+#print axioms IsMeasurableCardinal.isMahlo

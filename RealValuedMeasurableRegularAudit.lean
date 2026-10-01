@@ -1,0 +1,8 @@
+import Foundation.FirstOrder.SetTheory.RealValuedMeasurableRegular
+
+open LO FirstOrder SetTheory
+
+#print axioms IsCardinalCompleteIdealOn.carrier_isRegular
+#print axioms IsRealValuedMeasurableCardinal.isRegular
+#print axioms IsRealValuedMeasurableCardinal.isLimitCardinal
+#print axioms IsRealValuedMeasurableCardinal.isWeaklyInaccessible

@@ -1,0 +1,28 @@
+import Foundation.FirstOrder.SetTheory.MeasurableCardinal
+
+open LO FirstOrder SetTheory
+
+#print axioms filterPreimage.definable
+#print axioms filterPushforward.definable
+#print axioms IsUltrafilterOn.pushforward
+#print axioms IsUltrafilterOn.pushforward_sigmaComplete
+#print axioms IsUltrafilterOn.pushforward_nonprincipal
+#print axioms IsUltrafilterOn.small_fiber_map
+#print axioms IsUltrafilterOn.smaller_sigmaComplete_of_failure
+#print axioms realOne_ne_realZero
+#print axioms HasNonprincipalSigmaUltrafilter.definable
+#print axioms HasNontrivialTwoValuedProbabilityMeasure.definable
+#print axioms nonprincipalSigmaUltrafilter_iff_nontrivialTwoValuedProbabilityMeasure
+#print axioms IsUltrafilterOn.isPrincipal_of_countable
+#print axioms HasNonprincipalSigmaUltrafilter.uncountable
+#print axioms IsMeasurableCardinal.definable
+#print axioms IsLeastSigmaUltrafilterCardinal.definable
+#print axioms HasNonzeroNontrivialTwoValuedMeasure.definable
+#print axioms IsLeastTwoValuedMeasureCardinal.definable
+#print axioms IsLeastSigmaUltrafilterCardinal.cardinalComplete
+#print axioms IsLeastSigmaUltrafilterCardinal.isMeasurable
+#print axioms nonzeroNontrivialTwoValuedMeasure_iff_probability
+#print axioms nonzeroNontrivialTwoValuedMeasure_iff_sigmaUltrafilter
+#print axioms leastTwoValuedMeasureCardinal_iff_leastSigmaUltrafilterCardinal
+#print axioms IsLeastTwoValuedMeasureCardinal.isMeasurable
+#print axioms IsMeasurableCardinal.hasNonprincipalSigmaUltrafilter

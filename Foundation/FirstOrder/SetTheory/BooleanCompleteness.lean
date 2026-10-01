@@ -20,8 +20,16 @@ instance BooleanUpperBound.definable : Language.DefinableRel₆ ℒₛₑₜ (Bo
   unfold BooleanUpperBound booleanOrder booleanDifference
   definability
 instance IsBooleanJoin.definable : Language.DefinableRel₆ ℒₛₑₜ (IsBooleanJoin (V := V)) := by
-  unfold IsBooleanJoin BooleanUpperBound booleanOrder booleanDifference
-  definability
+  unfold IsBooleanJoin
+  apply Language.Definable.and
+  · exact BooleanUpperBound.definable
+  · apply Language.Definable.all
+    apply Language.Definable.imp
+    · exact BooleanUpperBound.definable.retraction ![1, 2, 3, 4, 5, 0]
+    · apply Language.DefinableRel.comp (P := Membership.mem)
+      · exact Language.DefinableFunction₄.comp (F := booleanOrder)
+          (by definability) (by definability) (by definability) (by definability)
+      · definability
 
 /-- Bounds include the empty family, whose join is zero and meet is one. -/
 def IsCompleteBooleanAlgebraOn (B j m c z o : V) : Prop :=
@@ -63,10 +71,10 @@ instance IsCompleteBooleanAlgebraOn.definable : Language.DefinableRel₆ ℒₛ�
     apply Language.Definable.imp
     · definability
     · apply Language.Definable.and
-      · unfold IsBooleanJoin BooleanUpperBound booleanOrder booleanDifference
-        definability
-      · unfold IsBooleanMeet BooleanLowerBound booleanOrder booleanDifference
-        definability
+      · apply Language.Definable.exs
+        exact IsBooleanJoin.definable.retraction ![2, 4, 5, 6, 1, 0]
+      · apply Language.Definable.exs
+        exact IsBooleanMeet.definable.retraction ![2, 4, 5, 6, 1, 0]
 instance IsCardinalCompleteBooleanAlgebraOn.definable : Language.Definable ℒₛₑₜ
     (fun v : Fin 7 → V ↦ IsCardinalCompleteBooleanAlgebraOn (v 0) (v 1) (v 2) (v 3) (v 4) (v 5) (v 6)) := by
   unfold IsCardinalCompleteBooleanAlgebraOn
@@ -78,10 +86,10 @@ instance IsCardinalCompleteBooleanAlgebraOn.definable : Language.Definable ℒ�
     · apply Language.Definable.imp
       · definability
       · apply Language.Definable.and
-        · unfold IsBooleanJoin BooleanUpperBound booleanOrder booleanDifference
-          definability
-        · unfold IsBooleanMeet BooleanLowerBound booleanOrder booleanDifference
-          definability
+        · apply Language.Definable.exs
+          exact IsBooleanJoin.definable.retraction ![2, 4, 5, 6, 1, 0]
+        · apply Language.Definable.exs
+          exact IsBooleanMeet.definable.retraction ![2, 4, 5, 6, 1, 0]
 instance IsSigmaCompleteBooleanAlgebraOn.definable : Language.DefinableRel₆ ℒₛₑₜ
     (IsSigmaCompleteBooleanAlgebraOn (V := V)) := by
   unfold IsSigmaCompleteBooleanAlgebraOn
@@ -93,26 +101,66 @@ instance IsSigmaCompleteBooleanAlgebraOn.definable : Language.DefinableRel₆ �
     · apply Language.Definable.imp
       · definability
       · apply Language.Definable.and
-        · unfold IsBooleanJoin BooleanUpperBound booleanOrder booleanDifference
-          definability
-        · unfold IsBooleanMeet BooleanLowerBound booleanOrder booleanDifference
-          definability
+        · apply Language.Definable.exs
+          exact IsBooleanJoin.definable.retraction ![2, 4, 5, 6, 1, 0]
+        · apply Language.Definable.exs
+          exact IsBooleanMeet.definable.retraction ![2, 4, 5, 6, 1, 0]
 instance IsCardinalCompleteBooleanIdealOn.definable : Language.Definable ℒₛₑₜ
     (fun v : Fin 8 → V ↦ IsCardinalCompleteBooleanIdealOn (v 0) (v 1) (v 2) (v 3) (v 4) (v 5) (v 6) (v 7)) := by
-  unfold IsCardinalCompleteBooleanIdealOn IsBooleanIdealOn
-  definability
+  unfold IsCardinalCompleteBooleanIdealOn
+  apply Language.Definable.and
+  · exact IsBooleanIdealOn.definable.retraction ![0, 1, 2, 3, 4, 5, 6]
+  · apply Language.Definable.all
+    apply Language.Definable.imp
+    · definability
+    · apply Language.Definable.imp
+      · definability
+      · apply Language.Definable.all
+        apply Language.Definable.imp
+        · exact IsBooleanJoin.definable.retraction ![3, 5, 6, 7, 1, 0]
+        · definability
 instance IsCardinalCompleteBooleanFilterOn.definable : Language.Definable ℒₛₑₜ
     (fun v : Fin 8 → V ↦ IsCardinalCompleteBooleanFilterOn (v 0) (v 1) (v 2) (v 3) (v 4) (v 5) (v 6) (v 7)) := by
-  unfold IsCardinalCompleteBooleanFilterOn IsBooleanFilterOn
-  definability
+  unfold IsCardinalCompleteBooleanFilterOn
+  apply Language.Definable.and
+  · exact IsBooleanFilterOn.definable.retraction ![0, 1, 2, 3, 4, 5, 6]
+  · apply Language.Definable.all
+    apply Language.Definable.imp
+    · definability
+    · apply Language.Definable.imp
+      · definability
+      · apply Language.Definable.all
+        apply Language.Definable.imp
+        · exact IsBooleanMeet.definable.retraction ![3, 5, 6, 7, 1, 0]
+        · definability
 instance IsSigmaCompleteBooleanIdealOn.definable : Language.Definable ℒₛₑₜ
     (fun v : Fin 7 → V ↦ IsSigmaCompleteBooleanIdealOn (v 0) (v 1) (v 2) (v 3) (v 4) (v 5) (v 6)) := by
-  unfold IsSigmaCompleteBooleanIdealOn IsBooleanIdealOn
-  definability
+  unfold IsSigmaCompleteBooleanIdealOn
+  apply Language.Definable.and
+  · exact IsBooleanIdealOn.definable
+  · apply Language.Definable.all
+    apply Language.Definable.imp
+    · definability
+    · apply Language.Definable.imp
+      · definability
+      · apply Language.Definable.all
+        apply Language.Definable.imp
+        · exact IsBooleanJoin.definable.retraction ![3, 5, 6, 7, 1, 0]
+        · definability
 instance IsSigmaCompleteBooleanFilterOn.definable : Language.Definable ℒₛₑₜ
     (fun v : Fin 7 → V ↦ IsSigmaCompleteBooleanFilterOn (v 0) (v 1) (v 2) (v 3) (v 4) (v 5) (v 6)) := by
-  unfold IsSigmaCompleteBooleanFilterOn IsBooleanFilterOn
-  definability
+  unfold IsSigmaCompleteBooleanFilterOn
+  apply Language.Definable.and
+  · exact IsBooleanFilterOn.definable
+  · apply Language.Definable.all
+    apply Language.Definable.imp
+    · definability
+    · apply Language.Definable.imp
+      · definability
+      · apply Language.Definable.all
+        apply Language.Definable.imp
+        · exact IsBooleanMeet.definable.retraction ![3, 5, 6, 7, 1, 0]
+        · definability
 
 namespace IsBooleanAlgebraOn
 variable {B j m c z o H a b : V} (h : IsBooleanAlgebraOn B j m c z o)

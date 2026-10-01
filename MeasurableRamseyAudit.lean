@@ -1,0 +1,10 @@
+import Foundation.FirstOrder.SetTheory.MeasurableRamsey
+
+open LO FirstOrder SetTheory
+#print axioms IsUltrafilterOn.small_coloring_fiber
+#print axioms finite_ordinal_subset_split_first
+#print axioms IsNormalFilterOn.finite_homogeneous_member
+#print axioms IsNormalFilterOn.simultaneous_finite_homogeneous_member
+#print axioms IsNormalFilterOn.finite_partition_member
+#print axioms IsNormalFilterOn.hasRamseyProperty
+#print axioms IsMeasurableCardinal.isRamsey

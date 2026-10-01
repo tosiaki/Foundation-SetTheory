@@ -1,0 +1,20 @@
+import Foundation.FirstOrder.SetTheory.IdealContinuumReduction
+
+open LO FirstOrder SetTheory
+
+#print axioms CardLE.countableSubsets_mono
+#print axioms countableSubsets_subset_smallSubsets
+#print axioms HasChoice.countableSubsets_cardLE_power
+#print axioms IsIdealLevelSystem.nodes_cardLE
+#print axioms IsIdealLevelSystem.terminalFamily_cardLE_countableSubsets_cardinal
+#print axioms HasChoice.omegaOne_cardLE_continuum
+#print axioms HasChoice.countableSubsets_omegaOne_cardLE_continuum
+#print axioms IsIdealLevelSystem.terminalFamily_cardLE_continuum
+#print axioms IsAtomlessIdealOn.exists_continuum_null_fiber_map
+#print axioms IsAtomlessMeasureOn.exists_continuum_null_fiber_map
+#print axioms IsAtomlessMeasureOn.continuum_has_nontrivial_probability_measure
+#print axioms IsCardinalCompleteIdealOn.measurable_or_cardLE_continuum
+#print axioms IsRealValuedMeasurableCardinal.measurable_or_cardLE_continuum
+#print axioms IsSigmaCompleteIdealOn.prime_restriction_or_continuum_ideal
+#print axioms IsCardinalAdditiveMeasureOn.cardLE_continuum_of_atomless
+#print axioms IsAtomlessMeasureOn.not_successor_continuum_additive

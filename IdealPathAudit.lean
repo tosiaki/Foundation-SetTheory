@@ -1,0 +1,8 @@
+import Foundation.FirstOrder.SetTheory.IdealTerminalCells
+
+open LO FirstOrder SetTheory
+
+#print axioms IsPositiveDisjointFamily.eq_of_common_point
+#print axioms IsIdealLevelSystem.survival_length_countable
+#print axioms IsIdealLevelSystem.exists_missing_level
+#print axioms IsIdealLevelSystem.exists_terminal_cell

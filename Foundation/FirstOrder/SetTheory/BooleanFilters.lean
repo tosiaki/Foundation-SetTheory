@@ -23,12 +23,50 @@ def IsBooleanIdealOn (I B j m c z o : V) : Prop :=
 
 instance IsBooleanFilterOn.definable : Language.Definable ℒₛₑₜ (fun v : Fin 7 → V ↦
     IsBooleanFilterOn (v 0) (v 1) (v 2) (v 3) (v 4) (v 5) (v 6)) := by
-  unfold IsBooleanFilterOn booleanOrder booleanDifference
-  definability
+  unfold IsBooleanFilterOn
+  apply Language.Definable.and
+  · definability
+  · apply Language.Definable.and
+    · definability
+    · apply Language.Definable.and
+      · definability
+      · apply Language.Definable.and
+        · definability
+        · apply Language.Definable.all
+          apply Language.Definable.imp
+          · definability
+          · apply Language.Definable.all
+            apply Language.Definable.imp
+            · definability
+            · apply Language.Definable.imp
+              · apply Language.DefinableRel.comp (P := Membership.mem)
+                · exact Language.DefinableFunction₄.comp (F := booleanOrder)
+                    (by definability) (by definability) (by definability) (by definability)
+                · definability
+              · definability
 instance IsBooleanIdealOn.definable : Language.Definable ℒₛₑₜ (fun v : Fin 7 → V ↦
     IsBooleanIdealOn (v 0) (v 1) (v 2) (v 3) (v 4) (v 5) (v 6)) := by
-  unfold IsBooleanIdealOn booleanOrder booleanDifference
-  definability
+  unfold IsBooleanIdealOn
+  apply Language.Definable.and
+  · definability
+  · apply Language.Definable.and
+    · definability
+    · apply Language.Definable.and
+      · definability
+      · apply Language.Definable.and
+        · definability
+        · apply Language.Definable.all
+          apply Language.Definable.imp
+          · definability
+          · apply Language.Definable.all
+            apply Language.Definable.imp
+            · definability
+            · apply Language.Definable.imp
+              · apply Language.DefinableRel.comp (P := Membership.mem)
+                · exact Language.DefinableFunction₄.comp (F := booleanOrder)
+                    (by definability) (by definability) (by definability) (by definability)
+                · definability
+              · definability
 
 noncomputable def principalBooleanFilter (B m c z a : V) : V :=
   sep B (fun b ↦ ⟨a, b⟩ₖ ∈ booleanOrder B m c z)
@@ -71,22 +109,28 @@ instance principalBooleanIdeal.definable : Language.DefinableFunction₅ ℒₛ�
 
 instance IsPrincipalBooleanFilterOn.definable : Language.Definable ℒₛₑₜ (fun v : Fin 7 → V ↦
     IsPrincipalBooleanFilterOn (v 0) (v 1) (v 2) (v 3) (v 4) (v 5) (v 6)) := by
-  have hd : Language.Definable ℒₛₑₜ (fun v : Fin 7 → V ↦ ∃ a ∈ v 1, a ≠ v 5 ∧
-      ∀ b, b ∈ v 0 ↔ b ∈ v 1 ∧ ⟨a, b⟩ₖ ∈ booleanOrder (v 1) (v 3) (v 4) (v 5)) := by
-    unfold booleanOrder booleanDifference
-    definability
-  apply hd.of_iff
-  intro v
-  simp only [IsPrincipalBooleanFilterOn, mem_ext_iff, mem_principalBooleanFilter]
+  unfold IsPrincipalBooleanFilterOn
+  apply Language.Definable.exs
+  apply Language.Definable.and
+  · definability
+  · apply Language.Definable.and
+    · definability
+    · apply Language.DefinableRel.comp (P := Eq)
+      · exact Language.DefinableFunction.projection 1
+      · exact Language.DefinableFunction₅.comp (F := principalBooleanFilter)
+          (by definability) (by definability) (by definability) (by definability) (by definability)
 instance IsPrincipalBooleanIdealOn.definable : Language.Definable ℒₛₑₜ (fun v : Fin 7 → V ↦
     IsPrincipalBooleanIdealOn (v 0) (v 1) (v 2) (v 3) (v 4) (v 5) (v 6)) := by
-  have hd : Language.Definable ℒₛₑₜ (fun v : Fin 7 → V ↦ ∃ a ∈ v 1, a ≠ v 6 ∧
-      ∀ b, b ∈ v 0 ↔ b ∈ v 1 ∧ ⟨b, a⟩ₖ ∈ booleanOrder (v 1) (v 3) (v 4) (v 5)) := by
-    unfold booleanOrder booleanDifference
-    definability
-  apply hd.of_iff
-  intro v
-  simp only [IsPrincipalBooleanIdealOn, mem_ext_iff, mem_principalBooleanIdeal]
+  unfold IsPrincipalBooleanIdealOn
+  apply Language.Definable.exs
+  apply Language.Definable.and
+  · definability
+  · apply Language.Definable.and
+    · definability
+    · apply Language.DefinableRel.comp (P := Eq)
+      · exact Language.DefinableFunction.projection 1
+      · exact Language.DefinableFunction₅.comp (F := principalBooleanIdeal)
+          (by definability) (by definability) (by definability) (by definability) (by definability)
 
 namespace IsBooleanFilterOn
 variable {F B j m c z o : V} (hF : IsBooleanFilterOn F B j m c z o)

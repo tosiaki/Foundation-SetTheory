@@ -1,0 +1,13 @@
+import Foundation.FirstOrder.SetTheory.IdealCountableCodes
+
+open LO FirstOrder SetTheory
+
+#print axioms mem_idealTerminalCode
+#print axioms idealTerminalCode.definable
+#print axioms IsIdealLevelSystem.terminalCode_intersection
+#print axioms IsIdealLevelSystem.terminalCode_injective
+#print axioms IsIdealLevelSystem.terminalCode_eq_range
+#print axioms mem_countableSubsets
+#print axioms countableSubsets.definable
+#print axioms IsIdealLevelSystem.terminalCode_countable
+#print axioms IsIdealLevelSystem.terminalFamily_cardLE_countableSubsets
