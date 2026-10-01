@@ -632,7 +632,18 @@ def IsLimitOrdinal (α : V) : Prop :=
 
 instance IsLimitOrdinal.definable : ℒₛₑₜ-predicate[V] IsLimitOrdinal := by
   unfold IsLimitOrdinal
-  definability
+  apply Language.Definable.and
+  · exact IsOrdinal.definable
+  · apply Language.Definable.and
+    · apply Language.Definable.not
+      exact Language.DefinableRel.comp (P := Eq)
+        (Language.DefinableFunction.projection 0) (Language.DefinableFunction.const 0)
+    · apply Language.Definable.not
+      apply Language.Definable.exs
+      apply Language.DefinableRel.comp (P := Eq)
+      · exact Language.DefinableFunction.projection 1
+      · exact Language.DefinableFunction₁.comp (F := succ)
+          (Language.DefinableFunction.projection 0)
 
 lemma IsLimitOrdinal.succ_mem {α β : V}
     (hα : IsLimitOrdinal α) (hβα : β ∈ α) :
@@ -914,6 +925,10 @@ lemma wellOrderTypeValTotal_eq_iff_wellOrder_or_fallback
       · exact (hSwo hfalse.1).elim
       · simpa [wellOrderTypeValTotal, hSwo] using hα
 
+private lemma wellOrderOn_definable : ℒₛₑₜ-relation[V] IsWellOrderOn := by
+  unfold IsWellOrderOn IsStrictLinearOrderOn IsLeastOf
+  definability
+
 instance wellOrderTypeValTotal_eq_definable
     [V ⊧ₘ* 𝗭𝗙] :
     ℒₛₑₜ-relation₃[V] (fun α S Y ↦ α = wellOrderTypeValTotal S Y) := by
@@ -921,9 +936,7 @@ instance wellOrderTypeValTotal_eq_definable
     (IsWellOrderOn S Y ∧ IsOrdinal α ∧
       ∃ f : V, IsOrderIso (IsOrdinal.memRelOn α) α S Y f) ∨
     (¬IsWellOrderOn S Y ∧ α = ∅)
-  have hWdef : ℒₛₑₜ-relation[V] IsWellOrderOn := by
-    unfold IsWellOrderOn IsStrictLinearOrderOn IsLeastOf
-    definability
+  have hWdef : ℒₛₑₜ-relation[V] IsWellOrderOn := wellOrderOn_definable
   have hR : ℒₛₑₜ-relation₃[V] R := by
     letI : ℒₛₑₜ-relation[V] IsWellOrderOn := hWdef
     letI : ℒₛₑₜ-function₁[V] IsOrdinal.memRelOn := IsOrdinal.memRelOn.definable
@@ -952,9 +965,7 @@ def IsWellOrderSubsetCodeCollection (X α C : V) : Prop :=
 
 instance IsWellOrderSubsetCodeCollection.definable :
     ℒₛₑₜ-relation₃[V] IsWellOrderSubsetCodeCollection := by
-  have hWdef : ℒₛₑₜ-relation[V] IsWellOrderOn := by
-    unfold IsWellOrderOn IsStrictLinearOrderOn IsLeastOf
-    definability
+  have hWdef : ℒₛₑₜ-relation[V] IsWellOrderOn := wellOrderOn_definable
   letI : ℒₛₑₜ-relation[V] IsWellOrderOn := hWdef
   letI : ℒₛₑₜ-function₁[V] IsOrdinal.memRelOn := IsOrdinal.memRelOn.definable
   letI : ℒₛₑₜ-relation₅[V] IsOrderIso := IsOrderIso.definable
@@ -968,9 +979,7 @@ lemma existsUnique_wellOrderSubsetCodeCollection
     ∃ Y S, p = ⟨Y, S⟩ₖ ∧ IsWellOrderOn S Y ∧
       ∃ f : V, IsOrderIso (IsOrdinal.memRelOn α) α S Y f
   have hP : ℒₛₑₜ-predicate[V] P := by
-    have hWdef : ℒₛₑₜ-relation[V] IsWellOrderOn := by
-      unfold IsWellOrderOn IsStrictLinearOrderOn IsLeastOf
-      definability
+    have hWdef : ℒₛₑₜ-relation[V] IsWellOrderOn := wellOrderOn_definable
     letI : ℒₛₑₜ-relation[V] IsWellOrderOn := hWdef
     letI : ℒₛₑₜ-function₁[V] IsOrdinal.memRelOn := IsOrdinal.memRelOn.definable
     letI : ℒₛₑₜ-relation₅[V] IsOrderIso := IsOrderIso.definable
@@ -1613,8 +1622,10 @@ private lemma ordinalPairLT_mem_prod_succ_max {p q : V}
   simpa [μ, kpair_mem_iff] using And.intro hγμs hδμs
 
 noncomputable def ordinalPairInitialSegment (p : V) : V :=
-  {q ∈ succ (ordinalMax (kpair.π₁ p) (kpair.π₂ p)) ×ˢ
-      succ (ordinalMax (kpair.π₁ p) (kpair.π₂ p)) ; OrdinalPairLT q p}
+  sep (succ (ordinalMax (kpair.π₁ p) (kpair.π₂ p)) ×ˢ
+      succ (ordinalMax (kpair.π₁ p) (kpair.π₂ p))) (fun q ↦ OrdinalPairLT q p)
+    (Language.DefinableRel.comp (P := OrdinalPairLT)
+      (Language.DefinableFunction.projection 0) (Language.DefinableFunction.const p))
 
 lemma mem_ordinalPairInitialSegment_iff {p q : V} :
     q ∈ ordinalPairInitialSegment p ↔

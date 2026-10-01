@@ -1027,7 +1027,14 @@ def IsCardinal (κ : V) : Prop :=
 
 instance IsCardinal.definable : ℒₛₑₜ-predicate[V] IsCardinal := by
   unfold IsCardinal
-  definability
+  apply Language.Definable.and
+  · exact IsOrdinal.definable
+  · apply Language.Definable.all
+    apply Language.Definable.imp
+    · exact Language.DefinableRel.comp (P := Membership.mem)
+        (Language.DefinableFunction.projection 1) (Language.DefinableFunction.projection 0)
+    · apply Language.Definable.not
+      exact CardEQ.definable
 
 lemma not_isCardinal_succ_of_ω_subset {α : V} [IsOrdinal α]
     (hωα : (ω : V) ⊆ α) :
@@ -2717,7 +2724,17 @@ def IsLimitCardinal [V ⊧ₘ* 𝗭𝗙] (κ : V) : Prop :=
 instance IsLimitCardinal.definable [V ⊧ₘ* 𝗭𝗙] : ℒₛₑₜ-predicate[V] IsLimitCardinal := by
   letI : ℒₛₑₜ-function₁[V] hartogs := hartogs.definable
   unfold IsLimitCardinal
-  definability
+  apply Language.Definable.and
+  · exact IsCardinal.definable
+  · apply Language.Definable.and
+    · exact Language.DefinableRel.comp (P := fun x y : V ↦ x ⊆ y)
+        (Language.DefinableFunction.const ω) (Language.DefinableFunction.projection 0)
+    · apply Language.Definable.not
+      apply Language.Definable.exs
+      apply Language.DefinableRel.comp (P := Eq)
+      · exact Language.DefinableFunction.projection 1
+      · exact Language.DefinableFunction₁.comp (F := hartogs)
+          (Language.DefinableFunction.projection 0)
 
 def IsRegular (κ : V) : Prop := cofinality κ = κ
 

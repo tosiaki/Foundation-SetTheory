@@ -255,8 +255,18 @@ instance recursionFunctionOrDefault_definable
         IsRecursionFunctionGraph F β y) ∨
       (¬(IsOrdinal β ∧ ExistsTransfiniteRecursionFunctionOfFunction F β) ∧
         y = Classical.arbitrary V)) := by
-    unfold ExistsTransfiniteRecursionFunctionOfFunction IsRecursionFunctionGraph
-    definability
+    have hOrdinal : ℒₛₑₜ-relation[V] (fun _ β ↦ IsOrdinal β) :=
+      (IsOrdinal.definable (V := V)).retraction ![1]
+    have hExists : ℒₛₑₜ-relation[V]
+        (fun _ β ↦ ExistsTransfiniteRecursionFunctionOfFunction F β) :=
+      (existsTransfiniteRecursionFunctionOfFunction_definable F hFdef).retraction ![1]
+    have hGraph : ℒₛₑₜ-relation[V] (fun y β ↦ IsRecursionFunctionGraph F β y) :=
+      (isRecursionFunctionGraph_definable F hFdef).retraction ![1, 0]
+    exact (hOrdinal.and (hExists.and hGraph)).or
+      ((hOrdinal.and hExists).not.and
+        (Language.DefinableRel.comp (P := Eq)
+          (Language.DefinableFunction.projection 0)
+          (Language.DefinableFunction.const (Classical.arbitrary V))))
   have hEq : (fun y β ↦ y = recursionFunctionOrDefault F β) =
       (fun y β ↦ (IsOrdinal β ∧ ExistsTransfiniteRecursionFunctionOfFunction F β ∧
         IsRecursionFunctionGraph F β y) ∨
@@ -299,8 +309,11 @@ instance recursionFunctionOrDefault_notDefaultBranch_definable
   letI : ℒₛₑₜ-function₁[V] F := hFdef
   letI : ℒₛₑₜ-function₁[V] (recursionFunctionOrDefault F) :=
     recursionFunctionOrDefault_definable (F := F) hFdef
-  unfold RecursionFunctionOrDefaultNotDefaultBranch IsRecursionFunctionGraph
-  definability
+  letI := isRecursionFunctionGraph_definable F hFdef
+  exact Language.DefinableRel.comp (P := IsRecursionFunctionGraph F)
+    (Language.DefinableFunction.projection 0)
+    (Language.DefinableFunction₁.comp (F := recursionFunctionOrDefault F)
+      (Language.DefinableFunction.projection 0))
 
 /--
 `y` is the transfinite-recursion value at `α` for stage function `F`.
@@ -312,8 +325,9 @@ instance isTransfiniteRecursionValueOfFunction_definable
     (F : V → V) (hFdef : ℒₛₑₜ-function₁[V] F) :
     ℒₛₑₜ-relation[V] (fun α y ↦ IsTransfiniteRecursionValueOfFunction F α y) := by
   letI : ℒₛₑₜ-function₁[V] F := hFdef
-  unfold IsTransfiniteRecursionValueOfFunction IsRecursionFunctionGraph
-  definability
+  exact Language.Definable.exs
+    (((isRecursionFunctionGraph_definable F hFdef).retraction ![1, 0]).and
+      (hFdef.retraction ![2, 0]))
 
 /--
 If recursion functions exist on ordinal domains, then recursion values are unique.
@@ -1693,8 +1707,7 @@ noncomputable def OrdinalAddSuccStep (x : V) : V := succ x
 
 instance ordinalAddSuccStep_definable :
     ℒₛₑₜ-function₁[V] OrdinalAddSuccStep := by
-  show ℒₛₑₜ-function₁[V] (fun x ↦ succ x)
-  definability
+  exact succ.definable
 
 lemma ordinalAddSuccStep_strict :
     ∀ x : V, x ∈ OrdinalAddSuccStep x := by
@@ -1748,7 +1761,9 @@ instance ordinalAddValue_definable_left (b : V) :
     ℒₛₑₜ-function₁[V] (fun a ↦ ordinalAddValue a b) := by
   letI : ℒₛₑₜ-function₂[V] (fun a b ↦ ordinalAddValue a b) :=
     ordinalAddValue_definable_varInit
-  definability
+  exact Language.DefinableFunction₂.comp (F := ordinalAddValue)
+    (Language.DefinableFunction.projection 0)
+    (Language.DefinableFunction.const b)
 
 @[simp] lemma ordinalAddValue_zero (a : V) :
     ordinalAddValue a 0 = a := by
@@ -2456,10 +2471,7 @@ instance ordinalMulSuccStep_definable (a : V) :
 omit [V ⊧ₘ* 𝗭𝗙] in
 instance ordinalMulSuccStep_definable_varLeft :
     ℒₛₑₜ-function₂[V] (fun a x ↦ OrdinalMulSuccStep a x) := by
-  show ℒₛₑₜ-function₂[V] (fun a x ↦ ordinalAddValue x a)
-  letI : ℒₛₑₜ-function₂[V] (fun a b ↦ ordinalAddValue a b) :=
-    ordinalAddValue_definable_varInit
-  definability
+  exact (ordinalAddValue_definable_varInit (V := V)).retraction ![0, 2, 1]
 
 lemma ordinalMulSuccStep_strict_of_pos
     (a : V) (ha : IsOrdinal a) (ha0 : (0 : V) ∈ a) :

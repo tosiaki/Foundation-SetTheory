@@ -20,6 +20,18 @@ instance finiteClubStageValues.definable : ℒₛₑₜ-function₃[V] finiteClu
   change v 0 = finiteClubStageValues (v 1) (v 2) (v 3) ↔ _
   simp only [mem_ext_iff, mem_finiteClubStageValues]
 
+private theorem finiteClubStep_definable (q : V) :
+    ℒₛₑₜ-function₂[V] (fun g s ↦ q ‘ (s ∪ ⋃ˢ (image g (finiteSubsets s)))) := by
+  apply Language.DefinableFunction₂.comp (F := value)
+  · exact Language.DefinableFunction.const q
+  · apply Language.DefinableFunction₂.comp (F := Union.union)
+    · exact Language.DefinableFunction.projection 1
+    · apply Language.DefinableFunction₁.comp (F := sUnion)
+      apply Language.DefinableFunction₂.comp (F := image)
+      · exact Language.DefinableFunction.projection 0
+      · exact Language.DefinableFunction₁.comp (F := finiteSubsets)
+          (Language.DefinableFunction.projection 1)
+
 /-- A monotone club-valued assignment covering every finite input. -/
 theorem IsClubInSmallSubsets.exists_monotone_finite_map (hAC : HasChoice V) {C X κ : V}
     (hC : IsClubInSmallSubsets C X κ) (hκ : IsCardinal κ) (hr : IsRegular κ)
@@ -35,11 +47,15 @@ theorem IsClubInSmallSubsets.exists_monotone_finite_map (hAC : HasChoice V) {C X
       hsFin.cardLE_of_omega_subset (hκ.1.transitive _ hω),
       hsFin.not_cardLE_of_omega_subset (hκ.1.transitive _ hω)⟩
   obtain ⟨q, hq, hqCover⟩ := hAC.select_definable_relation P C (fun a b ↦ a ⊆ b)
-    (by definability) (fun a ha ↦ hC.2.2 a ha)
+    (by infer_instance) (fun a ha ↦ hC.2.2 a ha)
+  letI := finiteClubStep_definable q
   have hqC (a : V) (ha : a ∈ P) : q ‘ a ∈ C :=
     range_subset_of_mem_function hq _ (value_mem_range hq ha)
   obtain ⟨g₀, hg₀, hg₀g⟩ := graph_exists_mem_function_of_definableFunction I C
-    (fun s ↦ q ‘ s) (by definability) (fun s hs ↦ hqC s (hIP s hs))
+    (fun s ↦ q ‘ s)
+    (Language.DefinableFunction₂.comp (F := value)
+      (Language.DefinableFunction.const q) (Language.DefinableFunction.projection 0))
+    (fun s hs ↦ hqC s (hIP s hs))
   have hg₀v (s : V) (hs : s ∈ I) : g₀ ‘ s = q ‘ s :=
     value_eq_of_kpair_mem hg₀ ((hg₀g s hs _).mpr rfl)
   let Z := C ^ I
@@ -48,14 +64,29 @@ theorem IsClubInSmallSubsets.exists_monotone_finite_map (hAC : HasChoice V) {C X
     finiteSubsetFunction_step_mem hAC hκ hr hω
       (mem_function_of_mem_function_of_subset hg hC.1.1) (hIP s hs)
   obtain ⟨Q, hQ, hQSpec⟩ := hAC.select_definable_relation Z Z
-    (fun g h ↦ ∀ s ∈ I, h ‘ s = q ‘ (s ∪ ⋃ˢ (image g (finiteSubsets s)))) (by definability) (by
+    (fun g h ↦ ∀ s ∈ I, h ‘ s = q ‘ (s ∪ ⋃ˢ (image g (finiteSubsets s)))) (by
+      apply Language.Definable.all
+      apply Language.Definable.imp
+      · exact Language.DefinableRel.comp (P := Membership.mem)
+          (Language.DefinableFunction.const I) (Language.DefinableFunction.projection 0)
+      · exact Language.DefinableRel.comp (P := Eq)
+          (Language.DefinableFunction₂.comp (F := value)
+            (Language.DefinableFunction.projection 2) (Language.DefinableFunction.projection 0))
+          (Language.DefinableFunction₂.comp
+            (F := fun g s ↦ q ‘ (s ∪ ⋃ˢ (image g (finiteSubsets s))))
+            (Language.DefinableFunction.projection 1) (Language.DefinableFunction.projection 0))) (by
       intro g hg
       obtain ⟨h, hh, hhg⟩ := graph_exists_mem_function_of_definableFunction I C
-        (fun s ↦ q ‘ (s ∪ ⋃ˢ (image g (finiteSubsets s)))) (by definability)
+        (fun s ↦ q ‘ (s ∪ ⋃ˢ (image g (finiteSubsets s))))
+        (Language.DefinableFunction₂.comp
+          (F := fun g s ↦ q ‘ (s ∪ ⋃ˢ (image g (finiteSubsets s))))
+          (Language.DefinableFunction.const g) (Language.DefinableFunction.projection 0))
         (fun s hs ↦ hqC _ (hArg g s hg hs))
       exact ⟨h, hh, fun s hs ↦ value_eq_of_kpair_mem hh ((hhg s hs _).mpr rfl)⟩)
   obtain ⟨r, hrFun, hr0, hrs⟩ := exists_bounded_omega_iteration (fun g ↦ Q ‘ g)
-    (by definability) hg₀ (fun g hg ↦ range_subset_of_mem_function hQ _ (value_mem_range hQ hg))
+    (Language.DefinableFunction₂.comp (F := value)
+      (Language.DefinableFunction.const Q) (Language.DefinableFunction.projection 0))
+    hg₀ (fun g hg ↦ range_subset_of_mem_function hQ _ (value_mem_range hQ hg))
   have hrn (n : V) (hn : n ∈ (ω : V)) : r ‘ n ∈ Z :=
     range_subset_of_mem_function hrFun _ (value_mem_range hrFun hn)
   have hVal (n s : V) (hn : n ∈ (ω : V)) (hs : s ∈ I) : (r ‘ n) ‘ s ∈ C :=
@@ -75,12 +106,21 @@ theorem IsClubInSmallSubsets.exists_monotone_finite_map (hAC : HasChoice V) {C X
     exact subset_trans (subset_sUnion_of_mem hImage)
       (subset_trans (subset_union_right _ _) (hqCover _ (hArg _ t (hrn n hn) ht)))
   let U : V → V := fun s ↦ ⋃ˢ finiteClubStageValues r C s
-  have hUd : ℒₛₑₜ-function₁[V] U := by unfold U; definability
+  have hUd : ℒₛₑₜ-function₁[V] U :=
+    Language.DefinableFunction₁.comp (F := sUnion)
+      (Language.DefinableFunction₃.comp (F := finiteClubStageValues)
+        (Language.DefinableFunction.const r) (Language.DefinableFunction.const C)
+        (Language.DefinableFunction.projection 0))
   have hInto (n s : V) (hn : n ∈ (ω : V)) (hs : s ∈ I) : (r ‘ n) ‘ s ⊆ U s :=
     subset_sUnion_of_mem (mem_finiteClubStageValues.mpr ⟨hVal n s hn hs, n, hn, rfl⟩)
   have hUC (s : V) (hs : s ∈ I) : U s ∈ C := by
     obtain ⟨g, hg, hgg⟩ := graph_exists_mem_function_of_definableFunction (ω : V) C
-      (fun n ↦ (r ‘ n) ‘ s) (by definability) (fun n hn ↦ hVal n s hn hs)
+      (fun n ↦ (r ‘ n) ‘ s)
+      (Language.DefinableFunction₂.comp (F := value)
+        (Language.DefinableFunction₂.comp (F := value)
+          (Language.DefinableFunction.const r) (Language.DefinableFunction.projection 0))
+        (Language.DefinableFunction.const s))
+      (fun n hn ↦ hVal n s hn hs)
     have hgv (n : V) (hn : n ∈ (ω : V)) : g ‘ n = (r ‘ n) ‘ s :=
       value_eq_of_kpair_mem hg ((hgg n hn _).mpr rfl)
     have hInc := subsetIncreasing_omega_of_successor hg (fun n hn ↦ by

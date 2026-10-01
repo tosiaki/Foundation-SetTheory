@@ -1,0 +1,6 @@
+import Foundation.FirstOrder.SetTheory.SmallSubsetClubBasis
+
+open LO.FirstOrder.SetTheory
+
+#print axioms IsClubInSmallSubsets.exists_monotone_finite_map
+#print axioms IsClubInSmallSubsets.exists_finite_function_subclub

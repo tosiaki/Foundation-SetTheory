@@ -1,0 +1,10 @@
+import Foundation.FirstOrder.SetTheory.Recursion
+
+open LO.FirstOrder.SetTheory
+
+#print axioms IsOrdinal.recursionFunctionOrDefault_definable
+#print axioms IsOrdinal.recursionFunctionOrDefault_notDefaultBranch_definable
+#print axioms IsOrdinal.isTransfiniteRecursionValueOfFunction_definable
+#print axioms IsOrdinal.ordinalAddSuccStep_definable
+#print axioms IsOrdinal.ordinalAddValue_definable_left
+#print axioms IsOrdinal.ordinalMulSuccStep_definable_varLeft
