@@ -1,0 +1,12 @@
+import Foundation.FirstOrder.SetTheory.OuterMeasureNullCompletion
+
+#print axioms LO.FirstOrder.SetTheory.IsOuterMeasureOn.value_zero_of_subset_null
+#print axioms LO.FirstOrder.SetTheory.IsOuterMeasureOn.measurable_of_value_zero
+#print axioms LO.FirstOrder.SetTheory.IsOuterMeasureOn.measurable_of_subset_null
+#print axioms LO.FirstOrder.SetTheory.IsOuterMeasureOn.measurable_of_null_sandwich
+#print axioms LO.FirstOrder.SetTheory.IsOuterMeasureOn.measurable_iff_sigma_null_sandwich
+#print axioms LO.FirstOrder.SetTheory.IsOuterMeasureOn.sigmaNullCompletion_eq_measurableSets
+#print axioms LO.FirstOrder.SetTheory.IsOuterMeasureOn.sigmaNullCompletion_isSigmaAlgebra
+
+#check LO.FirstOrder.SetTheory.IsOuterMeasureOn.measurable_iff_sigma_null_sandwich
+#check LO.FirstOrder.SetTheory.IsOuterMeasureOn.sigmaNullCompletion_eq_measurableSets

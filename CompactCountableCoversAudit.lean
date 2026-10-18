@@ -1,0 +1,3 @@
+import Foundation.FirstOrder.SetTheory.CompactCountableCovers
+
+#print axioms LO.FirstOrder.SetTheory.IsCompactSubset.exists_finite_prefix_subcover

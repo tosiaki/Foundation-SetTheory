@@ -1,0 +1,16 @@
+import Foundation.FirstOrder.SetTheory.ClosedProjectionUnion
+
+open LO FirstOrder SetTheory
+
+#print axioms IsContinuousMap.closed_preimage
+#print axioms IsContinuousMap.inverse_isClosed
+#print axioms baireSpace_isNonempty
+#print axioms IsClosed.isClosedBaireProjection
+#print axioms IsContinuousMap.range_isClosedBaireProjection
+#print axioms closedProjectionIntersection_isClosed
+#print axioms firstProjection_closedProjectionIntersection
+#print axioms isClosedBaireProjection_countable_intersection
+#print axioms baire_tag_row_surjective
+#print axioms closedProjectionUnion_isClosed
+#print axioms firstProjection_closedProjectionUnion
+#print axioms isClosedBaireProjection_countable_union

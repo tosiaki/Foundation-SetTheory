@@ -1,0 +1,4 @@
+import Foundation.FirstOrder.SetTheory.UniversalProjectiveSuccessor
+open LO FirstOrder SetTheory
+#print axioms exists_continuous_witnessParameterSwap
+#print axioms IsUniversalProjectivePi.project

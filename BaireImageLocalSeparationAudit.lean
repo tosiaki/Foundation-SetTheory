@@ -1,0 +1,5 @@
+import Foundation.FirstOrder.SetTheory.BaireImageLocalSeparation
+open LO FirstOrder SetTheory
+#print axioms exists_borelSeparated_prefix_images
+#print axioms exists_borelSeparated_equal_length_prefix_images
+#print axioms values_eq_of_inseparable_prefix_images

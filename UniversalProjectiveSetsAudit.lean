@@ -1,0 +1,6 @@
+import Foundation.FirstOrder.SetTheory.UniversalProjectiveSets
+open LO FirstOrder SetTheory
+#print axioms universalProjection.definable
+#print axioms relationSection_universalProjection
+#print axioms IsUniversalFamily.projection
+#print axioms IsUniversalProjectiveSigma.complement

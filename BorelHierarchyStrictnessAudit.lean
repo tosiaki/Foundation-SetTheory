@@ -1,0 +1,20 @@
+import Foundation.FirstOrder.SetTheory.BorelHierarchyStrictness
+
+open LO FirstOrder SetTheory
+
+#print axioms IsTopologicalSpace.binaryDiagonalMap_continuous
+#print axioms antiDiagonal_ne_relationSection
+#print axioms antiDiagonal_mem_borelPi
+#print axioms IsUniversalBorelSigma.exists_pi_not_sigma
+#print axioms baireSpace_exists_borelPi_not_borelSigma
+#print axioms baireSpace_exists_borelSigma_not_borelPi
+#print axioms baireSpace_borelSigma_ne_borelPi
+#print axioms baireSpace_borelSigma_ssubset
+#print axioms baireSpace_borelPi_ssubset
+#print axioms baireSpace_exists_borelPi_zero_not_borelSigma_zero
+#print axioms baireSpace_borelSigma_ssubset_borelSets
+#print axioms baireSpace_borelPi_ssubset_borelSets
+
+#check baireSpace_exists_borelPi_not_borelSigma
+#check baireSpace_borelSigma_ssubset
+#check baireSpace_exists_borelPi_zero_not_borelSigma_zero

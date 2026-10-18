@@ -1,0 +1,6 @@
+import Foundation.FirstOrder.SetTheory.ProjectiveContinuousPreimage
+open LO FirstOrder SetTheory
+#print axioms IsContinuousMap.binaryFirstMap
+#print axioms firstProjection_binaryFirstMap_preimage
+#print axioms IsContinuousMap.projectiveSigma_preimage
+#print axioms IsContinuousMap.projectivePi_preimage

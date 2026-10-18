@@ -1,0 +1,5 @@
+import Foundation.FirstOrder.SetTheory.BairePrefixImageDecomposition
+open LO FirstOrder SetTheory
+#print axioms bairePrefixChild.definable
+#print axioms exists_bairePrefixChild_image_family
+#print axioms exists_inseparable_bairePrefixChildren

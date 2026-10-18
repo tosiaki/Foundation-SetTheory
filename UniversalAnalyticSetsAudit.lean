@@ -1,0 +1,5 @@
+import Foundation.FirstOrder.SetTheory.UniversalAnalyticSets
+open LO FirstOrder SetTheory
+#print axioms exists_universal_projectiveSigma_zero
+#print axioms exists_universal_projectiveSigma
+#print axioms exists_universal_projectivePi

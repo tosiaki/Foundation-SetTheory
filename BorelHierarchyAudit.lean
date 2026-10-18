@@ -1,0 +1,51 @@
+import Foundation.FirstOrder.SetTheory.BorelHierarchyClosure
+import Foundation.FirstOrder.SetTheory.BorelHierarchyNesting
+import Foundation.FirstOrder.SetTheory.MetricBorelHierarchy
+import Foundation.FirstOrder.SetTheory.BorelFiniteOperations
+import Foundation.FirstOrder.SetTheory.BorelContinuousPreimage
+
+open LO.FirstOrder.SetTheory
+
+#check IsTopologicalSpace.mem_borelSets_iff_exists_sigma
+#check IsTopologicalSpace.mem_borelSets_iff_exists_pi
+#print axioms borelSigma_zero
+#print axioms mem_borelPi_zero
+#print axioms mem_borelSigma_of_nonzero
+#print axioms IsTopologicalSpace.borelSigma_subset_borelSets
+#print axioms IsTopologicalSpace.borelPi_subset_borelSets
+#print axioms borelPi_subset_borelSigma_of_mem
+#print axioms IsTopologicalSpace.borelSigma_subset_borelPi_of_mem
+#print axioms borelSigma_mono_of_nonzero
+#print axioms IsTopologicalSpace.borelSigmaBelow_eq_borelPiBelow
+#print axioms IsTopologicalSpace.borelSigmaBelow_isSigmaAlgebra
+#print axioms IsTopologicalSpace.borelSigmaBelow_eq_borelSets
+#print axioms IsTopologicalSpace.borelPiBelow_eq_borelSets
+#print axioms IsTopologicalSpace.mem_borelSets_iff_exists_sigma
+#print axioms IsTopologicalSpace.mem_borelSets_iff_exists_pi
+#check IsTopologicalSpace.borelSigma_sUnion
+#check IsTopologicalSpace.borelPi_intersectionWithin
+#print axioms IsTopologicalSpace.borelSigma_sUnion
+#print axioms IsTopologicalSpace.borelPi_intersectionWithin
+#print axioms IsTopologicalSpace.borelPi_sInter
+#print axioms borelSigma_mono_of_open_subset_first
+#print axioms borelPi_mono_of_open_subset_first
+#print axioms borelSigma_succ_of_open_subset_first
+#check IsMetricOn.open_eq_countable_union_closed
+#check IsPolishMetricOn.borelSigma_mono
+#print axioms IsMetricOn.open_eq_countable_union_closed
+#print axioms IsMetricOn.open_subset_borelSigma_first
+#print axioms IsPolishMetricOn.open_eq_countable_union_closed
+#print axioms IsPolishMetricOn.borelSigma_mono
+#print axioms IsPolishMetricOn.borelPi_mono
+#print axioms IsPolishMetricOn.borelSigma_succ
+#print axioms IsTopologicalSpace.borelSigma_union
+#print axioms IsTopologicalSpace.borelPi_inter
+#print axioms IsTopologicalSpace.borelSigma_inter_of_open_subset_first
+#print axioms IsTopologicalSpace.borelPi_union_of_open_subset_first
+#print axioms IsPolishMetricOn.borelSigma_inter
+#print axioms IsPolishMetricOn.borelPi_union
+#check IsContinuousMap.borelSigma_preimage
+#check IsContinuousMap.borelPi_preimage
+#print axioms IsContinuousMap.borelSigma_preimage
+#print axioms IsContinuousMap.borelPi_preimage
+#print axioms IsContinuousMap.borel_preimage

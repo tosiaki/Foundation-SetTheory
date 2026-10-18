@@ -1,0 +1,7 @@
+import Foundation.FirstOrder.SetTheory.InternalUniversalProjectiveExistence
+open LO FirstOrder SetTheory
+#print axioms IsInternalUniversalProjectiveSigma.definable
+#print axioms IsInternalUniversalProjectivePi.project
+#print axioms internalUniversalProjectiveSigma_exists_all
+#print axioms baireSpace_exists_internalUniversalProjectiveSigma
+#print axioms baireSpace_exists_internalUniversalProjectivePi

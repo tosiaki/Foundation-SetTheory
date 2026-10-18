@@ -1,0 +1,10 @@
+import Foundation.FirstOrder.SetTheory.OuterMeasureCoverCosts
+
+open LO.FirstOrder.SetTheory
+
+#print axioms extendedNonnegativeInfimum_spec
+#print axioms extendedNonnegativeInfimum_empty
+#print axioms extendedNonnegativeInfimum_antitone
+#print axioms coverOuterMeasureValue_mem
+#print axioms coverOuterMeasureValue_le_cost
+#print axioms coverOuterMeasureValue_mono

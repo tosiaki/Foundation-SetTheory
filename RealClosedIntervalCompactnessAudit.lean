@@ -1,0 +1,9 @@
+import Foundation.FirstOrder.SetTheory.RealClosedIntervalCompactness
+
+#print axioms LO.FirstOrder.SetTheory.realClosedInterval.definable
+#print axioms LO.FirstOrder.SetTheory.realClosedInterval_subset_reals
+#print axioms LO.FirstOrder.SetTheory.realClosedInterval_eq_empty_of_not_le
+#print axioms LO.FirstOrder.SetTheory.realClosedInterval_self
+#print axioms LO.FirstOrder.SetTheory.realClosedInterval_subset_union_of_overlap
+#print axioms LO.FirstOrder.SetTheory.realMetricTopology_exists_closedInterval
+#print axioms LO.FirstOrder.SetTheory.realClosedInterval_isCompactSubset

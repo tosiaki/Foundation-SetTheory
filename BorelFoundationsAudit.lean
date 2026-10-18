@@ -1,0 +1,18 @@
+import Foundation.FirstOrder.SetTheory.CountableUnion
+import Foundation.FirstOrder.SetTheory.GeneratedSigmaAlgebra
+
+open LO.FirstOrder.SetTheory
+
+#check HasCountableChoice.sUnion_countable
+#check HasCountableChoice.sUnion_mem_omegaOne
+#print axioms HasCountableChoice.select_definable_relation
+#print axioms HasCountableChoice.sUnion_countable
+#print axioms HasCountableChoice.sUnion_range_countable
+#print axioms HasCountableChoice.sUnion_mem_omegaOne
+#print axioms sigmaAlgebra_intersectionWithin
+#print axioms sigmaAlgebra_sInter
+#print axioms generatedSigmaAlgebra_unique
+#print axioms borelSets_isSigmaAlgebra
+#print axioms IsTopologicalSpace.open_mem_borelSets
+#print axioms IsTopologicalSpace.closed_mem_borelSets
+#print axioms borelSets_least

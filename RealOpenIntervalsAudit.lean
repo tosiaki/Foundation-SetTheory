@@ -1,0 +1,7 @@
+import Foundation.FirstOrder.SetTheory.RealOpenIntervals
+
+#print axioms LO.FirstOrder.SetTheory.realOpenInterval.definable
+#print axioms LO.FirstOrder.SetTheory.realOpenInterval_mem_topology
+#print axioms LO.FirstOrder.SetTheory.realOpenInterval_subset_realHalfOpenInterval
+#print axioms LO.FirstOrder.SetTheory.realHalfOpenInterval_subset_realOpenInterval
+#print axioms LO.FirstOrder.SetTheory.realHalfOpenInterval_subset_pos_expansion

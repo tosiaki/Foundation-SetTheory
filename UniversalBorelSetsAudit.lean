@@ -1,0 +1,12 @@
+import Foundation.FirstOrder.SetTheory.UniversalBorelSets
+
+open LO FirstOrder SetTheory
+
+#print axioms binaryProductSpace_isTopologicalSpace
+#print axioms IsBasisFor.universalOpenCodeRelation_open
+#print axioms IsSecondCountable.exists_universal_open
+#print axioms baireSpace_exists_universal_open
+#print axioms IsUniversalBorelSigma.complement
+#print axioms baireSpace_exists_universal_borelSigma_zero
+#print axioms baireSpace_exists_universal_borelPi_zero
+#print axioms HasCountableChoice.select_relationSection_parameters

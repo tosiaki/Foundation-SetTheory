@@ -1,0 +1,5 @@
+import Foundation.FirstOrder.SetTheory.BinaryCoordinateMaps
+open LO FirstOrder SetTheory
+#print axioms binaryCoordinateMap_mem
+#print axioms binaryCoordinateMap_value
+#print axioms binaryCoordinateMap_continuous

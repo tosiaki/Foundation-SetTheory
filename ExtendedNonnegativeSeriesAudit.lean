@@ -1,0 +1,9 @@
+import Foundation.FirstOrder.SetTheory.ExtendedNonnegativeSeries
+
+open LO.FirstOrder.SetTheory
+
+#print axioms exists_extendedNonnegativePartialSumSequence
+#print axioms IsExtendedNonnegativePartialSumSequence.unique
+#print axioms exists_extendedNonnegativeSum
+#print axioms HasExtendedNonnegativeSum.unique
+#print axioms HasExtendedNonnegativeSum.eq_infinity_of_term

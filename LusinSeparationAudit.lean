@@ -1,0 +1,10 @@
+import Foundation.FirstOrder.SetTheory.LusinSeparation
+
+open LO.FirstOrder.SetTheory
+
+#print axioms inseparablePrefixIteration_lengths
+#print axioms exists_bairePoints_of_inseparablePrefixIteration
+#print axioms borelSeparated_of_disjoint_baireImages
+#print axioms BorelSeparated.mem_borelSets_of_complement
+#print axioms mem_borelSets_of_complementary_baireImages
+#print axioms mem_borelSets_of_exists_complementary_baireImages

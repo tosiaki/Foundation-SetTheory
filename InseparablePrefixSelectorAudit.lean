@@ -1,0 +1,3 @@
+import Foundation.FirstOrder.SetTheory.InseparablePrefixSelector
+open LO FirstOrder SetTheory
+#print axioms exists_inseparablePrefixSelector

@@ -1,0 +1,56 @@
+import Foundation.FirstOrder.SetTheory.RealPlaneFiniteSectionProfiles
+import Foundation.FirstOrder.SetTheory.RealPlaneSectionLevelComparison
+
+open LO.FirstOrder.SetTheory
+
+#check IsOuterMeasureOn.exists_finite_grid_cost_accounting
+#print axioms IsOuterMeasureOn.exists_finite_grid_cost_accounting
+
+#check IsOuterMeasureOn.finite_grid_weighted_subfamily_markov
+#print axioms IsOuterMeasureOn.finite_grid_weighted_subfamily_markov
+
+#check IsOuterMeasureOn.finite_grid_simple_markov
+#print axioms IsOuterMeasureOn.finite_grid_simple_markov
+
+#check IsRealPartialSumSequence.prefix_mono
+#print axioms IsRealPartialSumSequence.prefix_mono
+
+#check exists_realScaledPartialSumSequence
+#print axioms exists_realScaledPartialSumSequence
+
+#check IsRealPartialSumSequence.prefix_two_scale_le
+#print axioms IsRealPartialSumSequence.prefix_two_scale_le
+
+#check IsOuterMeasureOn.finite_weighted_profile_upperBound
+#print axioms IsOuterMeasureOn.finite_weighted_profile_upperBound
+
+#check exists_finite_subset_padded_sequence
+#print axioms exists_finite_subset_padded_sequence
+
+#check realHalfOpenInterval_mass_mem_reals
+#print axioms realHalfOpenInterval_mass_mem_reals
+
+#check exists_realPlane_rectangle_base_height_data
+#print axioms exists_realPlane_rectangle_base_height_data
+
+#check exists_realPlaneFiniteRectangle_base_partition_in
+#print axioms exists_realPlaneFiniteRectangle_base_partition_in
+
+#check exists_realPlaneFiniteRectangle_indexed_base_grid_in
+#print axioms exists_realPlaneFiniteRectangle_indexed_base_grid_in
+
+#check IsOuterMeasureOn.realPlane_finiteRectangle_union_value_eq_volume_partialSum
+#print axioms IsOuterMeasureOn.realPlane_finiteRectangle_union_value_eq_volume_partialSum
+
+#check IsOuterMeasureOn.realPlane_finiteRectangle_volume_le_section_profile
+#print axioms IsOuterMeasureOn.realPlane_finiteRectangle_volume_le_section_profile
+
+#check IsOuterMeasureOn.realPlane_finiteRectangle_mass_le_section_profile
+#print axioms IsOuterMeasureOn.realPlane_finiteRectangle_mass_le_section_profile
+
+#check IsOuterMeasureOn.realPlane_section_level_subset_positive_union_level
+#print axioms IsOuterMeasureOn.realPlane_section_level_subset_positive_union_level
+
+#check IsOuterMeasureOn.realPlane_section_level_outerMass_le_of_null_positive
+#print axioms IsOuterMeasureOn.realPlane_section_level_outerMass_le_of_null_positive
+

@@ -1,0 +1,12 @@
+import Foundation.FirstOrder.SetTheory.FiniteCoordinateBases
+
+open LO.FirstOrder.SetTheory
+
+#check IsBasisOn.coordinateProduct
+#check coordinateProductBasis_cardLE_omega
+#check topologicalPower_topology_subset_coordinateBasis
+#check mem_basisTopology_exists_countable_cover
+#print axioms IsBasisOn.coordinateProduct
+#print axioms coordinateProductBasis_cardLE_omega
+#print axioms topologicalPower_topology_subset_coordinateBasis
+#print axioms mem_basisTopology_exists_countable_cover

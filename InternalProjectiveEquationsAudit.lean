@@ -1,0 +1,7 @@
+import Foundation.FirstOrder.SetTheory.InternalProjectiveEquations
+open LO FirstOrder SetTheory
+#print axioms mem_internalProjectiveSigma_zero
+#print axioms internalProjectiveSigma_zero
+#print axioms internalProjectivePi_zero
+#print axioms internalProjectiveSigma_zero_eq_external
+#print axioms internalProjectivePi_zero_eq_external

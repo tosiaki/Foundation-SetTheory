@@ -1,0 +1,5 @@
+import Foundation.FirstOrder.SetTheory.RealFiniteIntervalBounds
+
+#print axioms LO.FirstOrder.SetTheory.realHalfOpenInterval_subset_of_endpoint_bounds
+#print axioms LO.FirstOrder.SetTheory.exists_realHalfOpenInterval_bound_of_finite
+#print axioms LO.FirstOrder.SetTheory.exists_realHalfOpenInterval_containing_finite_family

@@ -3033,11 +3033,13 @@ instance productCylinder.definable : ℒₛₑₜ-function₄[V] productCylinder
       f ∈ productSpace F I ∧ f ‘ i ∈ U := by
   simp [productCylinder]
 
-/-- The standard cylinder subbasis for the product of an indexed family. -/
+/-- The cylinder subbasis includes the whole carrier as its unit. This is
+essential for the empty indexed product, and redundant for valid nonempty
+families. -/
 noncomputable def productSubbasis (F I : V) : V :=
   sep (℘ productSpace F I)
     (fun W ↦
-      ∃ i : V, i ∈ I ∧ ∃ U : V, U ∈ Topology.topology (F ‘ i) ∧
+      W = productSpace F I ∨ ∃ i : V, i ∈ I ∧ ∃ U : V, U ∈ Topology.topology (F ‘ i) ∧
         ∀ f : V, f ∈ W ↔ f ∈ productSpace F I ∧ f ‘ i ∈ U)
     (by
       letI : ℒₛₑₜ-function₂[V] productSpace := productSpace.definable
@@ -3049,32 +3051,23 @@ lemma productSubbasis_eq_iff {S F I : V} :
     S = productSubbasis F I ↔
       ∀ W, W ∈ S ↔
         W ⊆ productSpace F I ∧
-          ∃ i : V, i ∈ I ∧ ∃ U : V, U ∈ Topology.topology (F ‘ i) ∧
-            ∀ f : V, f ∈ W ↔ f ∈ productSpace F I ∧ f ‘ i ∈ U := by
+          (W = productSpace F I ∨ ∃ i : V, i ∈ I ∧ ∃ U : V, U ∈ Topology.topology (F ‘ i) ∧
+            ∀ f : V, f ∈ W ↔ f ∈ productSpace F I ∧ f ‘ i ∈ U) := by
   constructor
   · intro h W
     rw [h, productSubbasis]
     simp [mem_power_iff]
   · intro h
     ext W
-    constructor
-    · intro hW
-      rw [productSubbasis]
-      rcases (h W).mp hW with ⟨hWsub, i, hi, U, hU, hWiff⟩
-      exact mem_sep_iff.mpr ⟨mem_power_iff.mpr hWsub, i, hi, U, hU, hWiff⟩
-    · intro hW
-      rw [productSubbasis] at hW
-      rcases mem_sep_iff.mp hW with ⟨hWsub, i, hi, U, hU, hWiff⟩
-      refine (h W).2 ?_
-      exact ⟨mem_power_iff.mp hWsub, i, hi, U, hU, hWiff⟩
+    exact (h W).trans (by simp [productSubbasis, mem_power_iff])
 
 instance productSubbasis_eq_definable :
     ℒₛₑₜ-relation₃[V] (fun S F I ↦ S = productSubbasis F I) := by
   let R : V → V → V → Prop := fun S F I ↦
     ∀ W, W ∈ S ↔
       W ⊆ productSpace F I ∧
-        ∃ i : V, i ∈ I ∧ ∃ U : V, U ∈ Topology.topology (F ‘ i) ∧
-          ∀ f : V, f ∈ W ↔ f ∈ productSpace F I ∧ f ‘ i ∈ U
+        (W = productSpace F I ∨ ∃ i : V, i ∈ I ∧ ∃ U : V, U ∈ Topology.topology (F ‘ i) ∧
+          ∀ f : V, f ∈ W ↔ f ∈ productSpace F I ∧ f ‘ i ∈ U)
   have hR : ℒₛₑₜ-relation₃[V] R := by
     letI : ℒₛₑₜ-function₂[V] productSpace := productSpace.definable
     letI : ℒₛₑₜ-function₂[V] value := value.definable
@@ -3082,8 +3075,8 @@ instance productSubbasis_eq_definable :
     show ℒₛₑₜ-relation₃[V] (fun S F I ↦
       ∀ W, W ∈ S ↔
         W ⊆ productSpace F I ∧
-          ∃ i : V, i ∈ I ∧ ∃ U : V, U ∈ Topology.topology (F ‘ i) ∧
-            ∀ f : V, f ∈ W ↔ f ∈ productSpace F I ∧ f ‘ i ∈ U)
+          (W = productSpace F I ∨ ∃ i : V, i ∈ I ∧ ∃ U : V, U ∈ Topology.topology (F ‘ i) ∧
+            ∀ f : V, f ∈ W ↔ f ∈ productSpace F I ∧ f ‘ i ∈ U))
     definability
   have hEq : (fun S F I ↦ S = productSubbasis F I) = R := by
     funext S F I
@@ -3093,53 +3086,88 @@ instance productSubbasis_eq_definable :
 instance productSubbasis.definable : ℒₛₑₜ-function₂[V] productSubbasis :=
   productSubbasis_eq_definable
 
-@[simp] lemma mem_productSubbasis_iff {F I W : V} :
+@[simp] lemma mem_productSubbasis_or_carrier_iff {F I W : V} :
+    W ∈ productSubbasis F I ↔
+      W ⊆ productSpace F I ∧
+        (W = productSpace F I ∨ ∃ i : V, i ∈ I ∧ ∃ U : V, U ∈ Topology.topology (F ‘ i) ∧
+          W = productCylinder F I i U) := by
+  constructor
+  · intro hW
+    rw [productSubbasis] at hW
+    obtain ⟨hWsub, hSide⟩ := mem_sep_iff.mp hW
+    refine ⟨mem_power_iff.mp hWsub, ?_⟩
+    rcases hSide with hCarrier | ⟨i, hi, U, hU, hWiff⟩
+    · exact Or.inl hCarrier
+    · refine Or.inr ⟨i, hi, U, hU, ?_⟩
+      ext f
+      exact (hWiff f).trans
+        (mem_productCylinder_iff (F := F) (I := I) (i := i) (U := U) (f := f)).symm
+  · intro hW
+    obtain ⟨hWsub, hSide⟩ := hW
+    rw [productSubbasis]
+    refine mem_sep_iff.mpr ⟨mem_power_iff.mpr hWsub, ?_⟩
+    rcases hSide with hCarrier | ⟨i, hi, U, hU, hEq⟩
+    · exact Or.inl hCarrier
+    · exact Or.inr ⟨i, hi, U, hU, by intro f; simp [hEq]⟩
+
+/-- For a nonempty topological family, the carrier itself is a cylinder;
+retain the cylinder-only representation used by coordinate proofs. -/
+lemma mem_productSubbasis_iff {F I W : V} (hF : IsTopologicalFamilyOn F I)
+    [IsNonempty I] :
     W ∈ productSubbasis F I ↔
       W ⊆ productSpace F I ∧
         ∃ i : V, i ∈ I ∧ ∃ U : V, U ∈ Topology.topology (F ‘ i) ∧
           W = productCylinder F I i U := by
   constructor
   · intro hW
-    rw [productSubbasis] at hW
-    rcases mem_sep_iff.mp hW with ⟨hWsub, i, hi, U, hU, hWiff⟩
-    refine ⟨mem_power_iff.mp hWsub, i, hi, U, hU, ?_⟩
-    ext f
-    exact (hWiff f).trans
-      (mem_productCylinder_iff (F := F) (I := I) (i := i) (U := U) (f := f)).symm
+    obtain ⟨hWsub, hSide⟩ := mem_productSubbasis_or_carrier_iff.mp hW
+    refine ⟨hWsub, ?_⟩
+    rcases hSide with hCarrier | hCylinder
+    · obtain ⟨i, hi⟩ := (inferInstance : IsNonempty I)
+      refine ⟨i, hi, Topology.space (F ‘ i),
+        (hF.value_isTopologicalSpace hi).space_mem_topology, ?_⟩
+      rw [hCarrier]
+      ext f
+      constructor
+      · intro hf
+        exact mem_productCylinder_iff.mpr ⟨hf, (mem_productSpace_iff.mp hf).2 i hi⟩
+      · intro hf
+        exact (mem_productCylinder_iff.mp hf).1
+    · exact hCylinder
   · intro hW
-    rcases hW with ⟨hWsub, i, hi, U, hU, hEq⟩
-    rw [productSubbasis]
-    refine mem_sep_iff.mpr ⟨mem_power_iff.mpr hWsub, i, hi, U, hU, ?_⟩
-    intro f
-    simp [hEq]
+    exact mem_productSubbasis_or_carrier_iff.mpr ⟨hW.1, Or.inr hW.2⟩
+
+lemma productSpace_mem_productSubbasis (F I : V) :
+    productSpace F I ∈ productSubbasis F I :=
+  mem_productSubbasis_or_carrier_iff.mpr ⟨subset_refl _, Or.inl rfl⟩
+
+/-- The carrier unit makes the native product subbasis cover its space for
+every index set, including the empty index set. -/
+lemma productSubbasis_isSubbasis_unconditional (F I : V) :
+    IsSubbasisOn (productSubbasis F I) (productSpace F I) := by
+  ext f
+  constructor
+  · intro hf
+    obtain ⟨W, hW, hfW⟩ := mem_sUnion_iff.mp hf
+    exact (mem_productSubbasis_or_carrier_iff.mp hW).1 f hfW
+  · intro hf
+    exact mem_sUnion_iff.mpr ⟨productSpace F I, productSpace_mem_productSubbasis F I, hf⟩
 
 namespace IsTopologicalFamilyOn
 
 lemma productCylinder_mem_subbasis {F I i U : V} (_h : IsTopologicalFamilyOn F I)
     (hi : i ∈ I) (hU : U ∈ Topology.topology (F ‘ i)) :
     productCylinder F I i U ∈ productSubbasis F I := by
-  refine (mem_productSubbasis_iff (F := F) (I := I) (W := productCylinder F I i U)).2 ?_
-  refine ⟨?_, i, hi, U, hU, rfl⟩
+  refine (mem_productSubbasis_or_carrier_iff
+    (F := F) (I := I) (W := productCylinder F I i U)).2 ?_
+  refine ⟨?_, Or.inr ⟨i, hi, U, hU, rfl⟩⟩
   intro f hf
   exact (mem_productCylinder_iff (F := F) (I := I) (i := i) (U := U) (f := f)).mp hf |>.1
 
-lemma productSubbasis_isSubbasis {F I : V} (h : IsTopologicalFamilyOn F I)
-    (hI : IsNonempty I) :
+lemma productSubbasis_isSubbasis {F I : V} (_h : IsTopologicalFamilyOn F I)
+    (_hI : IsNonempty I) :
     IsSubbasisOn (productSubbasis F I) (productSpace F I) := by
-  ext f
-  constructor
-  · intro hf
-    rcases mem_sUnion_iff.mp hf with ⟨W, hW, hfW⟩
-    exact ((mem_productSubbasis_iff (F := F) (I := I) (W := W)).mp hW).1 f hfW
-  · intro hf
-    rcases hI with ⟨i, hi⟩
-    have hTi : IsTopologicalSpace (F ‘ i) := h.value_isTopologicalSpace hi
-    have hfi : f ‘ i ∈ Topology.space (F ‘ i) :=
-      (mem_productSpace_iff (F := F) (I := I) (f := f)).mp hf |>.2 i hi
-    refine mem_sUnion_iff.mpr ⟨productCylinder F I i (Topology.space (F ‘ i)), ?_, ?_⟩
-    · exact h.productCylinder_mem_subbasis hi hTi.space_mem_topology
-    · exact (mem_productCylinder_iff (F := F) (I := I) (i := i)
-        (U := Topology.space (F ‘ i)) (f := f)).2 ⟨hf, hfi⟩
+  exact productSubbasis_isSubbasis_unconditional F I
 
 end IsTopologicalFamilyOn
 
@@ -3151,6 +3179,10 @@ instance productTopology.definable : ℒₛₑₜ-function₂[V] productTopology
   change ℒₛₑₜ-function₂[V] (fun F I ↦
     subbasisTopology (productSubbasis F I) (productSpace F I))
   definability
+
+lemma productTopology_isTopology_unconditional [V ⊧ₘ* 𝗭𝗙] (F I : V) :
+    IsTopologyOn (productTopology F I) (productSpace F I) :=
+  (productSubbasis_isSubbasis_unconditional F I).subbasisTopology_isTopology
 
 lemma productTopology_isTopology [V ⊧ₘ* 𝗭𝗙] {F I : V} (h : IsTopologicalFamilyOn F I)
     (hI : IsNonempty I) :
@@ -3173,12 +3205,20 @@ instance productTopologicalSpace.definable : ℒₛₑₜ-function₂[V] product
     Topology.topology (productTopologicalSpace F I) = productTopology F I := by
   simp [productTopologicalSpace]
 
+lemma productTopologicalSpace_isTopologicalSpace_unconditional [V ⊧ₘ* 𝗭𝗙] (F I : V) :
+    IsTopologicalSpace (productTopologicalSpace F I) := by
+  show IsTopologyOn (Topology.topology (productTopologicalSpace F I))
+    (Topology.space (productTopologicalSpace F I))
+  simpa only [topology_productTopologicalSpace, space_productTopologicalSpace] using
+    productTopology_isTopology_unconditional (V := V) F I
+
 lemma productTopologicalSpace_isTopologicalSpace [V ⊧ₘ* 𝗭𝗙] {F I : V}
     (h : IsTopologicalFamilyOn F I) (hI : IsNonempty I) :
     IsTopologicalSpace (productTopologicalSpace F I) := by
   show IsTopologyOn (Topology.topology (productTopologicalSpace F I))
     (Topology.space (productTopologicalSpace F I))
-  simpa [productTopologicalSpace] using productTopology_isTopology (V := V) h hI
+  simpa only [topology_productTopologicalSpace, space_productTopologicalSpace] using
+    productTopology_isTopology (V := V) h hI
 
 lemma exists_omega_common_superset {N K : V}
     (hN : N ∈ (ω : V)) (hK : K ∈ (ω : V)) :
@@ -3347,6 +3387,7 @@ lemma exists_nat_bound_for_finite_pair_firsts [V ⊧ₘ* 𝗭𝗙] {R : V}
 
 set_option maxHeartbeats 800000 in
 lemma exists_productSubbasis_representation_set [V ⊧ₘ* 𝗭𝗙] {F G x : V}
+    (hF : IsTopologicalFamilyOn F (ω : V))
     (hGsub : G ⊆ productSubbasis F (ω : V))
     (hGfin : IsFinite G) (hGne : IsNonempty G)
     (hxG : x ∈ ⋂ˢ G) :
@@ -3437,7 +3478,7 @@ lemma exists_productSubbasis_representation_set [V ⊧ₘ* 𝗭𝗙] {F G x : V}
       have hgkG : g ‘ k ∈ G := by
         simpa [hg.range_eq] using hgkRange
       rcases (mem_productSubbasis_iff
-          (F := F) (I := (ω : V)) (W := g ‘ k)).mp (hGsub _ hgkG) with
+          (F := F) (I := (ω : V)) (W := g ‘ k) hF).mp (hGsub _ hgkG) with
         ⟨_hWsub, i, hiω, U, hUopen, hWeq⟩
       have hxW : x ∈ g ‘ k := by
         letI : IsNonempty G := hGne
@@ -3873,7 +3914,7 @@ lemma productTopologicalSpace_separable_of_dense_sequences [V ⊧ₘ* 𝗭𝗙]
     have hxG : x ∈ ⋂ˢ G := by simpa [hUeq] using hxU
     rcases exists_productSubbasis_representation_set
         (V := V) (F := F) (G := G) (x := x)
-        hGsub hGfin hGne hxG with
+        hF hGsub hGfin hGne hxG with
       ⟨R, hRfin, hRvalid, hRcover⟩
     rcases exists_denseSequencePrefixParameter_meets_finite_product_constraints
         (V := V) (F := F) (E := E) (R := R) (x := x)
@@ -7826,6 +7867,11 @@ lemma productSubbasis_metricTopologicalSpaceSequence_weightedMetricSpaceSequence
   let W : V := weightedMetricSpaceSequence M
   let FW : V := metricTopologicalSpaceSequence W
   let F : V := metricTopologicalSpaceSequence M
+  have hFW : IsTopologicalFamilyOn FW (ω : V) :=
+    metricTopologicalSpaceSequence_isTopologicalFamilyOn
+      (weightedMetricSpaceSequence_isMetricSpaceSequence hM)
+  have hF : IsTopologicalFamilyOn F (ω : V) :=
+    metricTopologicalSpaceSequence_isTopologicalFamilyOn hM
   have hProd : productSpace FW (ω : V) = productSpace F (ω : V) := by
     dsimp [FW, F, W]
     exact productSpace_metricTopologicalSpaceSequence_weightedMetricSpaceSequence_eq
@@ -7833,7 +7879,7 @@ lemma productSubbasis_metricTopologicalSpaceSequence_weightedMetricSpaceSequence
   ext S
   constructor
   · intro hS
-    rcases (mem_productSubbasis_iff (F := FW) (I := (ω : V)) (W := S)).mp hS with
+    rcases (mem_productSubbasis_iff (F := FW) (I := (ω : V)) (W := S) hFW).mp hS with
       ⟨hSsub, i, hi, U, hU, hSeq⟩
     have hFi : FW ‘ i = F ‘ i := by
       dsimp [FW, F, W]
@@ -7858,12 +7904,12 @@ lemma productSubbasis_metricTopologicalSpaceSequence_weightedMetricSpaceSequence
         exact (mem_productCylinder_iff (F := FW) (I := (ω : V))
           (i := i) (U := U) (f := f)).2
             ⟨by simpa [hProd] using hfProd, hfi⟩
-    refine (mem_productSubbasis_iff (F := F) (I := (ω : V)) (W := S)).2 ?_
+    refine (mem_productSubbasis_iff (F := F) (I := (ω : V)) (W := S) hF).2 ?_
     refine ⟨?_, i, hi, U, hU', by simpa [hCyl] using hSeq⟩
     intro f hf
     simpa [hProd] using hSsub f hf
   · intro hS
-    rcases (mem_productSubbasis_iff (F := F) (I := (ω : V)) (W := S)).mp hS with
+    rcases (mem_productSubbasis_iff (F := F) (I := (ω : V)) (W := S) hF).mp hS with
       ⟨hSsub, i, hi, U, hU, hSeq⟩
     have hFi : FW ‘ i = F ‘ i := by
       dsimp [FW, F, W]
@@ -7888,7 +7934,7 @@ lemma productSubbasis_metricTopologicalSpaceSequence_weightedMetricSpaceSequence
         exact (mem_productCylinder_iff (F := F) (I := (ω : V))
           (i := i) (U := U) (f := f)).2
             ⟨by simpa [hProd] using hfProd, hfi⟩
-    refine (mem_productSubbasis_iff (F := FW) (I := (ω : V)) (W := S)).2 ?_
+    refine (mem_productSubbasis_iff (F := FW) (I := (ω : V)) (W := S) hFW).2 ?_
     refine ⟨?_, i, hi, U, hU', by simpa [hCyl] using hSeq⟩
     intro f hf
     simpa [hProd] using hSsub f hf
@@ -8011,7 +8057,7 @@ lemma weightedMetricSequenceProduct_metricTopology_eq_productTopology_weighted {
       (τ := metricTopology D X) (X := X) (S := productSubbasis F (ω : V))
       hMetricTop ?_
     intro C hC
-    rcases (mem_productSubbasis_iff (F := F) (I := (ω : V)) (W := C)).mp hC with
+    rcases (mem_productSubbasis_iff (F := F) (I := (ω : V)) (W := C) hF).mp hC with
       ⟨hCsub, i, hi, U, hUopen, rfl⟩
     refine (mem_basisTopology_iff (B := metricBasis D X) (X := X)
       (U := productCylinder F (ω : V) i U)).2 ?_

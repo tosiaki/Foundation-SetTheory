@@ -1,0 +1,7 @@
+import Foundation.FirstOrder.SetTheory.OuterMeasureExtendedDisjointSeries
+
+open LO.FirstOrder.SetTheory
+
+#print axioms IsOuterMeasureOn.partialUnion_measurable
+#print axioms IsOuterMeasureOn.partialSum_eq_partialUnion
+#print axioms IsOuterMeasureOn.sum_disjoint_measurable

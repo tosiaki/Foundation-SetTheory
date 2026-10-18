@@ -1,0 +1,3 @@
+import Foundation.FirstOrder.SetTheory.FiniteCoordinateCompactness
+
+#print axioms LO.FirstOrder.SetTheory.coordinateSubsetProduct_isCompactSubset

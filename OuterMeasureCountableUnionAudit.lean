@@ -1,0 +1,7 @@
+import Foundation.FirstOrder.SetTheory.OuterMeasureCountableUnion
+
+open LO.FirstOrder.SetTheory
+
+#print axioms IsFiniteOuterMeasureOn.sequenceUnion_measurable
+#print axioms IsFiniteOuterMeasureOn.measurableSets_isSigmaAlgebra
+#print axioms IsFiniteOuterMeasureOn.exists_inducedMeasure

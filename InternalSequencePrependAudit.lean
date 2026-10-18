@@ -1,0 +1,4 @@
+import Foundation.FirstOrder.SetTheory.InternalSequencePrepend
+open LO FirstOrder SetTheory
+#print axioms internalFiniteIndex_cases
+#print axioms exists_internalSequence_prepend

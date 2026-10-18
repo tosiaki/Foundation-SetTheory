@@ -1,0 +1,6 @@
+import Foundation.FirstOrder.SetTheory.UniversalProjectiveExistence
+open LO FirstOrder SetTheory
+#print axioms IsSecondCountable.binaryProduct
+#print axioms IsSecondCountable.exists_universal_projectiveSigma
+#print axioms baireSpace_exists_universal_projectiveSigma
+#print axioms baireSpace_exists_universal_projectivePi

@@ -1,0 +1,7 @@
+import Foundation.FirstOrder.SetTheory.ProjectiveHierarchyStrictness
+open LO FirstOrder SetTheory
+#print axioms IsInternalUniversalProjectiveSigma.antiDiagonal_not_mem
+#print axioms baireSpace_exists_internalProjectiveSigma_not_pi
+#print axioms baireSpace_exists_internalProjectivePi_not_sigma
+#print axioms baireSpace_exists_projectiveSigma_not_pi
+#print axioms baireSpace_exists_projectivePi_not_sigma

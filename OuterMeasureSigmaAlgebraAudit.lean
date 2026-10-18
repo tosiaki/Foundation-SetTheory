@@ -1,0 +1,9 @@
+import Foundation.FirstOrder.SetTheory.OuterMeasureSigmaAlgebra
+
+open LO.FirstOrder.SetTheory
+
+#print axioms HasNonnegativeRealSum.to_extended
+#print axioms IsOuterMeasureOn.to_finite_of_total_real
+#print axioms IsOuterMeasureOn.measurable_iff_finite_of_total_real
+#print axioms IsOuterMeasureOn.measurable_of_finite_localizations
+#print axioms IsOuterMeasureOn.measurableSets_isSigmaAlgebra

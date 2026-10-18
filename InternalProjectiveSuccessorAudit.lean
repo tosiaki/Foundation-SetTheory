@@ -1,0 +1,4 @@
+import Foundation.FirstOrder.SetTheory.InternalProjectiveSuccessor
+open LO FirstOrder SetTheory
+#print axioms IsProjectiveWitnessChain.tail
+#print axioms internalProjectiveSigma_succ_subset

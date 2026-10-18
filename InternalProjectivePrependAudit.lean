@@ -1,0 +1,6 @@
+import Foundation.FirstOrder.SetTheory.InternalProjectivePrepend
+open LO FirstOrder SetTheory
+#print axioms IsProjectiveWitnessChain.prepend
+#print axioms internalProjectiveSigma_succ
+#print axioms internalProjectiveSigma_standard
+#print axioms internalProjectivePi_standard

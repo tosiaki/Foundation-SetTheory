@@ -1,0 +1,12 @@
+import Foundation.FirstOrder.SetTheory.RealBoxBorelMembership
+
+#print axioms LO.FirstOrder.SetTheory.realLowerOpenRay_mem_topology
+#print axioms LO.FirstOrder.SetTheory.topologicalPower_openCylinder_mem_topology
+#print axioms LO.FirstOrder.SetTheory.topologicalPower_halfOpenCylinder_mem_borelSets
+#print axioms LO.FirstOrder.SetTheory.IsAlgebraOfSubsetsOn.intersectionWithin_mem_of_finite
+#print axioms LO.FirstOrder.SetTheory.realHalfOpenBox_mem_borelSets_of_finite
+#print axioms LO.FirstOrder.SetTheory.realHalfOpenBox_mem_borelSets
+#print axioms LO.FirstOrder.SetTheory.realHalfOpenBoxes_subset_borelSets
+
+#check LO.FirstOrder.SetTheory.realHalfOpenBox_mem_borelSets
+#check LO.FirstOrder.SetTheory.realHalfOpenBoxes_subset_borelSets

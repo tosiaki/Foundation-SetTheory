@@ -1,0 +1,9 @@
+import Foundation.FirstOrder.SetTheory.OuterMeasurePartialUnions
+
+open LO.FirstOrder.SetTheory
+
+#print axioms subsetSequencePartialUnion_succ
+#print axioms IsFiniteOuterMeasureOn.partialUnion_measurable
+#print axioms IsFiniteOuterMeasureOn.partialUnion_split_bound
+#print axioms IsFiniteOuterMeasureOn.partialSum_eq_partialUnion
+#print axioms IsFiniteOuterMeasureOn.partialUnion_mass_supremum

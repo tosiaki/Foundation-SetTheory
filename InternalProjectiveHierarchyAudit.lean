@@ -1,0 +1,6 @@
+import Foundation.FirstOrder.SetTheory.InternalProjectiveHierarchy
+open LO FirstOrder SetTheory
+#print axioms IsProjectiveWitnessChain.definable
+#print axioms internalProjectiveSigma.definable
+#print axioms internalProjectivePi.definable
+#print axioms exists_internalProjectiveHierarchy_sequences

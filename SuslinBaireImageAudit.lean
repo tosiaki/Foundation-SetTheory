@@ -1,0 +1,13 @@
+import Foundation.FirstOrder.SetTheory.SuslinBaireImage
+
+open LO FirstOrder SetTheory
+
+#print axioms baire_restrict_eq_of_prefix
+#print axioms IsClosedSuslinScheme.witness_isClosed
+#print axioms IsClosedSuslinScheme.isClosedBaireProjection
+#print axioms IsPolishMetricOn.suslinOperation_exists_continuous_baireMap
+#print axioms bairePrefixNeighborhood_refines_open
+#print axioms IsContinuousMap.exists_closedSuslinScheme
+#print axioms IsPolishMetricOn.suslinScheme_iff_baireImage
+#print axioms IsPolishMetricSpace.suslinScheme_iff_baireImage
+#check IsPolishMetricSpace.suslinScheme_iff_baireImage

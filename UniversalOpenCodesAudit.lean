@@ -1,0 +1,8 @@
+import Foundation.FirstOrder.SetTheory.UniversalOpenCodes
+
+open LO FirstOrder SetTheory
+
+#print axioms IsBasisFor.universalOpenCode_section_open
+#print axioms IsBasisFor.exists_universalOpenCode_parameter
+#print axioms IsSecondCountable.exists_open_section_coding
+#print axioms baireSpace_exists_open_section_coding

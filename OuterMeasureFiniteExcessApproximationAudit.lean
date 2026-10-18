@@ -1,0 +1,10 @@
+import Foundation.FirstOrder.SetTheory.OuterMeasureFiniteExcessApproximation
+
+#print axioms LO.FirstOrder.SetTheory.IsOuterMeasureMeasurable.superset_value_eq_add
+#print axioms LO.FirstOrder.SetTheory.IsOuterMeasureMeasurable.excess_le_of_cover_le_add
+#print axioms LO.FirstOrder.SetTheory.IsOuterMeasureMeasurable.excess_lt_of_cover_lt_add
+#print axioms LO.FirstOrder.SetTheory.IsOuterMeasureOn.exists_countable_source_cover_excess_lt
+#print axioms LO.FirstOrder.SetTheory.IsOuterMeasureOn.exists_semiring_cover_excess_lt
+#print axioms LO.FirstOrder.SetTheory.IsOuterMeasureOn.exists_semiring_cover_excess_le
+
+#check LO.FirstOrder.SetTheory.IsOuterMeasureOn.exists_semiring_cover_excess_le

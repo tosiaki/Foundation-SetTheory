@@ -1,0 +1,17 @@
+import Foundation.FirstOrder.SetTheory.PolishBaireSurjection
+
+open LO FirstOrder SetTheory
+
+#print axioms baireSchemeNode_eq_of_prefix
+#print axioms exists_baireSchemeBranch
+#print axioms bairePrefixNeighborhood_open
+#print axioms existsUnique_baireSchemePoint
+#print axioms baireScheme_limitMap_continuous
+#print axioms exists_baireSchemeLimitMap
+#print axioms exists_countableCoverSelector
+#print axioms exists_metricBaireCoverSelector
+#print axioms exists_baireSchemeBranch_through
+#print axioms IsPolishMetricOn.exists_continuous_baireMap_closed
+#print axioms IsPolishMetricOn.exists_continuous_baire_surjection
+#print axioms IsPolishMetricSpace.exists_continuous_baire_surjection
+#print axioms IsPolishMetricSpace.exists_continuous_baireMap_closed

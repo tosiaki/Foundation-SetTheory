@@ -1,0 +1,10 @@
+import Foundation.FirstOrder.SetTheory.ExtendedNonnegativeReal
+
+open LO.FirstOrder.SetTheory
+
+#print axioms nonnegativeRealInfinity_not_real
+#print axioms extendedNonnegativeRealLE_antisymm
+#print axioms extendedNonnegativeRealAdd_mem
+#print axioms extendedNonnegativeRealAdd_comm
+#print axioms extendedNonnegativeRealAdd_zero_right
+#print axioms extendedNonnegativeRealAdd_assoc

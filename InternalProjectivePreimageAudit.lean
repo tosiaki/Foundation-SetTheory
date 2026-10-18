@@ -1,0 +1,5 @@
+import Foundation.FirstOrder.SetTheory.InternalProjectivePreimage
+open LO FirstOrder SetTheory
+#print axioms internalProjectiveSigma_preimage_all
+#print axioms IsContinuousMap.internalProjectiveSigma_preimage
+#print axioms IsContinuousMap.internalProjectivePi_preimage

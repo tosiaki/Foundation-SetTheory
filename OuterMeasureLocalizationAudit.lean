@@ -1,0 +1,8 @@
+import Foundation.FirstOrder.SetTheory.OuterMeasureLocalization
+
+open LO.FirstOrder.SetTheory
+
+#print axioms extendedNonnegativeRealLE.finite_of_right_real
+#print axioms extendedNonnegativeRealLE.to_realLE
+#print axioms IsOuterMeasureOn.exists_localization
+#print axioms IsOuterMeasureOn.value_real_of_subset_finite

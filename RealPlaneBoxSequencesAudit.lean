@@ -1,0 +1,6 @@
+import Foundation.FirstOrder.SetTheory.RealPlaneBoxSequences
+
+#print axioms LO.FirstOrder.SetTheory.IsRealPlaneBoxEndpointPair.mem_product
+#print axioms LO.FirstOrder.SetTheory.IsRealPlaneBoxEndpointPair.box_eq
+#print axioms LO.FirstOrder.SetTheory.exists_unique_realPlaneBoxEndpointPair
+#print axioms LO.FirstOrder.SetTheory.exists_realPlaneBoxEndpointSequences

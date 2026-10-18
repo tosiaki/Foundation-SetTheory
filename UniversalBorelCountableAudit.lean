@@ -1,0 +1,11 @@
+import Foundation.FirstOrder.SetTheory.UniversalBorelCountable
+
+open LO FirstOrder SetTheory
+
+#print axioms varyingBaireRowUnion_mem_borelSigma
+#print axioms exists_universal_borelSigma_of_countable_predecessors
+#print axioms IsSecondCountable.exists_universal_borelSigma_countable
+#print axioms baireSpace_exists_universal_borelSigma
+#print axioms baireSpace_exists_universal_borelPi
+#check baireSpace_exists_universal_borelSigma
+#check baireSpace_exists_universal_borelPi

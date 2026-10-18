@@ -1,0 +1,14 @@
+import Foundation.FirstOrder.SetTheory.RealBoxApproximation
+
+open LO.FirstOrder.SetTheory
+
+#check realMul_upper_factor_approximation
+#check realMul_lower_factor_approximation
+#check HasRealFiniteProduct.exists_upper_approximation
+#check HasRealFiniteProduct.exists_lower_approximation
+#check exists_realHalfOpenBox_inner_volume_approximation
+#check exists_realHalfOpenBox_outer_volume_approximation
+#print axioms realMul_upper_factor_approximation
+#print axioms realMul_lower_factor_approximation
+#print axioms exists_realHalfOpenBox_inner_volume_approximation
+#print axioms exists_realHalfOpenBox_outer_volume_approximation

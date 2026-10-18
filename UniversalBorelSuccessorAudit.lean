@@ -1,0 +1,10 @@
+import Foundation.FirstOrder.SetTheory.UniversalBorelSuccessor
+
+open LO FirstOrder SetTheory
+
+#print axioms IsContinuousMap.binarySecondMap
+#print axioms baireRowUnion_mem_borelSigma_succ
+#print axioms IsUniversalBorelPi.exists_universal_successor
+#print axioms IsUniversalBorelSigma.exists_universal_successor
+#print axioms baireSpace_exists_universal_borelSigma_succ
+#print axioms baireSpace_exists_universal_borelSigma_one

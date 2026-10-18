@@ -1,0 +1,7 @@
+import Foundation.FirstOrder.SetTheory.OuterMeasureSourceAgreement
+
+open LO.FirstOrder.SetTheory
+
+#print axioms hasExtendedNonnegativeSum_of_one_term
+#print axioms countableCoverCost_of_source_member
+#print axioms coverOuterMeasureValue_eq_source

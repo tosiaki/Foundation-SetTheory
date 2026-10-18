@@ -1,0 +1,7 @@
+import Foundation.FirstOrder.SetTheory.InternalBaireProductTower
+open LO FirstOrder SetTheory
+#print axioms binaryProductSpace.definable
+#print axioms internalBaireProductTower_fixed_definable
+#print axioms internalBaireProductTower_zero
+#print axioms internalBaireProductTower_succ
+#print axioms exists_internalBaireProductTower_sequence

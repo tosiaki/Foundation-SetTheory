@@ -1,0 +1,8 @@
+import Foundation.FirstOrder.SetTheory.ExtendedNonnegativeSupremum
+
+open LO.FirstOrder.SetTheory
+
+#print axioms extendedNonnegativeSupremum_spec
+#print axioms IsExtendedNonnegativeSupremum.unique
+#print axioms extendedNonnegativeSupremum_empty
+#print axioms extendedNonnegativeSupremum_eq_infinity_of_mem

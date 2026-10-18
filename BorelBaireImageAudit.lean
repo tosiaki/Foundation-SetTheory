@@ -1,0 +1,21 @@
+import Foundation.FirstOrder.SetTheory.BorelBaireImage
+
+open LO FirstOrder SetTheory
+
+#print axioms isClosedBaireProjection_sUnion
+#print axioms isClosedBaireProjection_complement_sUnion
+#print axioms IsMetricOn.borelSigma_closedProjections
+#print axioms IsMetricOn.borel_isClosedBaireProjection
+#print axioms IsPolishMetricSpace.borel_isClosedBaireProjection
+#print axioms IsContinuousMap.comp
+#print axioms IsContinuousMap.pair_continuous
+#print axioms baire_two_rows_surjective
+#print axioms IsContinuousMap.exists_baire_product_parameterization
+#print axioms IsPolishMetricOn.closedProjection_exists_continuous_baireMap
+#print axioms IsPolishMetricOn.closedProjection_iff_baireImage
+#print axioms IsPolishMetricOn.borel_exists_continuous_baireMap
+#print axioms IsPolishMetricSpace.borel_exists_continuous_baireMap
+#print axioms IsPolishMetricSpace.closedProjection_iff_baireImage
+
+#check IsPolishMetricSpace.borel_exists_continuous_baireMap
+#check IsPolishMetricSpace.closedProjection_iff_baireImage

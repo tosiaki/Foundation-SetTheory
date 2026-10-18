@@ -1,0 +1,18 @@
+import Foundation.FirstOrder.SetTheory.OuterMeasureNullLevels
+import Foundation.FirstOrder.SetTheory.RealPlaneBorelSections
+import Foundation.FirstOrder.SetTheory.RealPlaneNullSections
+
+#check LO.FirstOrder.SetTheory.IsOuterMeasureOn.positiveValueSet_null_iff_levels_null
+#check LO.FirstOrder.SetTheory.realPlaneVerticalSection_mem_borelSets
+#check LO.FirstOrder.SetTheory.IsOuterMeasureOn.realPlane_borelSection_measurable
+#check LO.FirstOrder.SetTheory.realPlane_positiveSections_null_iff_levels_null
+#check LO.FirstOrder.SetTheory.realPlane_countable_union_null_sections
+#print axioms LO.FirstOrder.SetTheory.IsOuterMeasureOn.null_sequence_union
+#print axioms LO.FirstOrder.SetTheory.IsOuterMeasureOn.null_countable_sUnion
+#print axioms LO.FirstOrder.SetTheory.exists_positive_rational_le_extended_of_ne_zero
+#print axioms LO.FirstOrder.SetTheory.IsOuterMeasureOn.positiveValueSet_null_iff_levels_null
+#print axioms LO.FirstOrder.SetTheory.realPlaneVerticalSection_mem_borelSets
+#print axioms LO.FirstOrder.SetTheory.IsOuterMeasureOn.realPlane_borelSection_measurable
+#print axioms LO.FirstOrder.SetTheory.realPlaneSectionMassFunction_mem
+#print axioms LO.FirstOrder.SetTheory.realPlane_positiveSections_null_iff_levels_null
+#print axioms LO.FirstOrder.SetTheory.realPlane_countable_union_null_sections
