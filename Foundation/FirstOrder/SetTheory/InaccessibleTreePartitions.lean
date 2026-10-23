@@ -2,16 +2,11 @@ module
 
 public import Foundation.FirstOrder.SetTheory.PairProfileHomogeneity
 public import Foundation.FirstOrder.SetTheory.WeaklyCompactTreeProperty
+public import Foundation.FirstOrder.SetTheory.InaccessibleSmallSets
 
 @[expose] public section
 namespace LO.FirstOrder.SetTheory
 variable {V : Type*} [SetStructure V] [Nonempty V] [V ⊧ₘ* 𝗭] [V ⊧ₘ* 𝗭𝗙]
-
-theorem IsInaccessible.omega_mem {κ : V} (h : IsInaccessible κ) : (ω : V) ∈ κ := by
-  letI := h.1.1.1
-  rcases IsOrdinal.subset_iff.mp h.1.2.1 with he | hm
-  · exact (h.2.2 he.symm).elim
-  · exact hm
 
 theorem IsInaccessible.homogeneous_pairs_of_treeProperty {κ C c : V}
     (h : IsInaccessible κ) (hAC : HasChoice V) (hTP : HasTreeProperty κ)
